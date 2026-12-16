@@ -32,17 +32,21 @@ def analyze_paths() -> List[dict]:
             scheme = Scheme.from_json(f'data/{data["scheme"]}')
             assert scheme.validate()
             assert scheme.dimension == dimension
+            rank = scheme.rank
+        else:
+            rank = data["rank"]
 
         status.append({
             "path": path,
             "title": data["title"],
             "dimension": dimension,
+            "rank": rank,
             "steps": len(data["path"]),
             "flips": sum(1 for operator in data["path"] if operator["op"] == "flip"),
             "reductions": sum(1 for operator in data["path"] if operator["op"] == "reduce")
         })
 
-    return sorted(status, key=lambda row: (row["dimension"], row["steps"]))
+    return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"]))
 
 
 def validate_path(s: Scheme, data: dict) -> None:
