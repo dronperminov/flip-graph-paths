@@ -12,7 +12,7 @@ def get_paths(paths_dir: str) -> List[str]:
     for path, _, filenames in os.walk(paths_dir):
         for filename in sorted(filenames):
             if filename.endswith(".json"):
-                paths.append(os.path.join(path, filename))
+                paths.append(os.path.join(path, filename).replace("\\", "/"))
 
     return paths
 
@@ -23,7 +23,7 @@ def analyze_paths() -> List[dict]:
     for path in get_paths("data/paths"):
         print(f'- analyze "{path}"')
 
-        with open(path, "r") as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         dimension = data["dimension"]
@@ -45,12 +45,59 @@ def analyze_paths() -> List[dict]:
     return sorted(status, key=lambda row: (row["dimension"], row["steps"]))
 
 
+def validate_path(s: Scheme, data: dict) -> None:
+    if "scheme" in data:
+        target = Scheme.from_json(f'data/{data["scheme"]}')
+        s.sort_multiplications()
+        target.sort_multiplications()
+        assert s == target
+    else:
+        assert s.rank == data["rank"]
+
+    assert s.validate()
+
+
+def show_flip_path_row(data: dict) -> None:
+    n1, n2, n3 = data["dimension"]
+    s = Scheme.naive(n1, n2, n3)
+    s.walk(data["path"])
+
+    validate_path(s, data=data)
+
+    size = f"`({n1}, {n2}, {n3}: {s.rank})`"
+    steps = len(data["path"])
+    flips = sum(1 for operator in data["path"] if operator["op"] == "flip")
+    reductions = sum(1 for operator in data["path"] if operator["op"] == "reduce")
+    fr = flips / reductions
+    title = data["title"]
+
+    print(f"| {size:^15} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {title:20} |")
+
+
+def show_flip_paths_table(paths: List[str], label: str) -> None:
+    print(f"\n{label}")
+    print("|    dimension    | steps | flips | reductions | flips / reductions | title                |")
+    print("|:---------------:|:-----:|:-----:|:----------:|:------------------:|:---------------------|")
+
+    for path in paths:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        show_flip_path_row(data)
+
+
 def main():
     status = analyze_paths()
 
     stringifier = JsonDepthStringifier()
     with open("data/status.json", "w", encoding="utf-8") as f:
         f.write(stringifier.stringify(status, depth=0, max_depth=2, indent=2))
+
+    nearest = [data["path"] for data in status if data["title"] == "nearest"]
+    other_paths = [data["path"] for data in status if data["title"] != "nearest"]
+
+    show_flip_paths_table(paths=nearest, label="Nearest:")
+    show_flip_paths_table(paths=other_paths, label="Other schemes")
 
 
 if __name__ == '__main__':
