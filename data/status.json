@@ -1,0 +1,194 @@
+[
+  {
+    "path": "data/paths/2x2x2/2x2x2_m7_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 2, 2],
+    "steps": 8,
+    "flips": 7,
+    "reductions": 1
+  },
+  {
+    "path": "data/paths/2x2x2/2x2x2_m7_ZT_Strassen-Winograd.json",
+    "title": "Strassen-Winograd",
+    "dimension": [2, 2, 2],
+    "steps": 9,
+    "flips": 8,
+    "reductions": 1
+  },
+  {
+    "path": "data/paths/2x2x2/2x2x2_m7_ZT_Strassen.json",
+    "title": "Strassen",
+    "dimension": [2, 2, 2],
+    "steps": 11,
+    "flips": 10,
+    "reductions": 1
+  },
+  {
+    "path": "data/paths/2x2x3/2x2x3_m11_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 2, 3],
+    "steps": 8,
+    "flips": 7,
+    "reductions": 1
+  },
+  {
+    "path": "data/paths/2x3x3/2x3x3_m15_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 3],
+    "steps": 22,
+    "flips": 19,
+    "reductions": 3
+  },
+  {
+    "path": "data/paths/2x3x3/2x3x3_m15_ZT_Hopcroft-Kerr.json",
+    "title": "Hopcroft-Kerr",
+    "dimension": [2, 3, 3],
+    "steps": 25,
+    "flips": 22,
+    "reductions": 3
+  },
+  {
+    "path": "data/paths/2x3x4/2x3x4_m20_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 4],
+    "steps": 29,
+    "flips": 25,
+    "reductions": 4
+  },
+  {
+    "path": "data/paths/2x3x4/2x3x4_m20_ZT_Hopcroft-Kerr.json",
+    "title": "Hopcroft-Kerr",
+    "dimension": [2, 3, 4],
+    "steps": 47,
+    "flips": 43,
+    "reductions": 4
+  },
+  {
+    "path": "data/paths/2x3x5/2x3x5_m25_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 5],
+    "steps": 38,
+    "flips": 33,
+    "reductions": 5
+  },
+  {
+    "path": "data/paths/2x3x5/2x3x5_m25_ZT_Hopcroft-Kerr.json",
+    "title": "Hopcroft-Kerr",
+    "dimension": [2, 3, 5],
+    "steps": 99,
+    "flips": 94,
+    "reductions": 5
+  },
+  {
+    "path": "data/paths/2x4x4/2x4x4_m26_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 4, 4],
+    "steps": 48,
+    "flips": 42,
+    "reductions": 6
+  },
+  {
+    "path": "data/paths/2x4x4/2x4x4_m26_ZT_Hopcroft-Kerr.json",
+    "title": "Hopcroft-Kerr",
+    "dimension": [2, 4, 4],
+    "steps": 55,
+    "flips": 49,
+    "reductions": 6
+  },
+  {
+    "path": "data/paths/3x3x3/3x3x3_m23_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 3],
+    "steps": 30,
+    "flips": 26,
+    "reductions": 4
+  },
+  {
+    "path": "data/paths/3x3x3/3x3x3_m23_ZT_Laderman.json",
+    "title": "Laderman",
+    "dimension": [3, 3, 3],
+    "steps": 36,
+    "flips": 32,
+    "reductions": 4
+  },
+  {
+    "path": "data/paths/3x3x3/3x3x3_m23_ZT_Smirnov.json",
+    "title": "Smirnov",
+    "dimension": [3, 3, 3],
+    "steps": 75,
+    "flips": 71,
+    "reductions": 4
+  },
+  {
+    "path": "data/paths/3x3x4/3x3x4_m29_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 4],
+    "steps": 50,
+    "flips": 43,
+    "reductions": 7
+  },
+  {
+    "path": "data/paths/3x3x4/3x3x4_m29_ZT_Smirnov.json",
+    "title": "Smirnov",
+    "dimension": [3, 3, 4],
+    "steps": 52,
+    "flips": 45,
+    "reductions": 7
+  },
+  {
+    "path": "data/paths/3x3x5/3x3x5_m36_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 5],
+    "steps": 76,
+    "flips": 67,
+    "reductions": 9
+  },
+  {
+    "path": "data/paths/3x3x5/3x3x5_m36_ZT_Smirnov.json",
+    "title": "Smirnov",
+    "dimension": [3, 3, 5],
+    "steps": 88,
+    "flips": 79,
+    "reductions": 9
+  },
+  {
+    "path": "data/paths/3x4x4/3x4x4_m38_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 4, 4],
+    "steps": 83,
+    "flips": 73,
+    "reductions": 10
+  },
+  {
+    "path": "data/paths/3x4x4/3x4x4_m38_ZT_Smirnov.json",
+    "title": "Smirnov",
+    "dimension": [3, 4, 4],
+    "steps": 89,
+    "flips": 79,
+    "reductions": 10
+  },
+  {
+    "path": "data/paths/4x4x4/4x4x4_m49_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [4, 4, 4],
+    "steps": 120,
+    "flips": 105,
+    "reductions": 15
+  },
+  {
+    "path": "data/paths/4x4x4/4x4x4_m49_ZT_Strassen-Winograd.json",
+    "title": "Strassen-Winograd ⊗2",
+    "dimension": [4, 4, 4],
+    "steps": 135,
+    "flips": 120,
+    "reductions": 15
+  },
+  {
+    "path": "data/paths/4x4x4/4x4x4_m49_ZT_Strassen.json",
+    "title": "Strassen ⊗2",
+    "dimension": [4, 4, 4],
+    "steps": 165,
+    "flips": 150,
+    "reductions": 15
+  }
+]

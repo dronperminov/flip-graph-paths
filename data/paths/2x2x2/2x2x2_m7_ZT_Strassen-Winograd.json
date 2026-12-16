@@ -1,0 +1,16 @@
+{
+  "title": "Strassen-Winograd",
+  "dimension": [2, 2, 2],
+  "scheme": "schemes/2x2x2/2x2x2_m7_ZT_Strassen-Winograd.json",
+  "path": [
+    {"op": "flip", "i": 1, "j": 2, "k": 0, "index1": 2, "index2": 6},
+    {"op": "flip", "i": 2, "j": 0, "k": 1, "index1": 7, "index2": 6},
+    {"op": "flip", "i": 1, "j": 2, "k": 0, "index1": 0, "index2": 4},
+    {"op": "flip", "i": 0, "j": 2, "k": 1, "index1": 6, "index2": 4},
+    {"op": "flip", "i": 2, "j": 0, "k": 1, "index1": 4, "index2": 5},
+    {"op": "flip", "i": 1, "j": 2, "k": 0, "index1": 7, "index2": 3},
+    {"op": "flip", "i": 0, "j": 2, "k": 1, "index1": 4, "index2": 7},
+    {"op": "flip", "i": 0, "j": 2, "k": 1, "index1": 0, "index2": 2},
+    {"op": "reduce", "i": 1, "j": 2, "k": 0, "index1": 2, "index2": 7}
+  ]
+}

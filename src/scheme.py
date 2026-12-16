@@ -1,0 +1,141 @@
+import json
+from fractions import Fraction
+from typing import List
+
+
+class Scheme:
+    def __init__(self, n1: int, n2: int, n3: int, rank: int, u: List[list], v: List[list], w: List[list]) -> None:
+        self.dimension = [n1, n2, n3]
+        self.elements = [n1 * n2, n2 * n3, n3 * n1]
+        self.rank = rank
+
+        assert len(u) == len(v) == len(w) == rank
+        self.uvw = [[[matrix[index][j] for j in range(self.elements[i])] for index in range(rank)] for i, matrix in enumerate([u, v, w])]
+
+    @classmethod
+    def naive(cls, n1: int, n2: int, n3: int) -> "Scheme":
+        m = n1 * n2 * n3
+        u = [[0 for _ in range(n1 * n2)] for _ in range(m)]
+        v = [[0 for _ in range(n2 * n3)] for _ in range(m)]
+        w = [[0 for _ in range(n3 * n1)] for _ in range(m)]
+
+        for i in range(n1):
+            for j in range(n3):
+                for k in range(n2):
+                    index = (i * n3 + j) * n2 + k
+                    u[index][i * n2 + k] = 1
+                    v[index][k * n3 + j] = 1
+                    w[index][j * n1 + i] = 1
+
+        return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w)
+
+    @classmethod
+    def from_json(cls, path: str) -> "Scheme":
+        with open(path, "r") as f:
+            data = json.load(f)
+
+        n1, n2, n3 = data["dimension"]
+        m = data["rank"]
+
+        u = [[value for value in row] for row in data["u"]]
+        v = [[value for value in row] for row in data["v"]]
+        w = [[value for value in row] for row in data["w"]]
+        return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w)
+
+    def flip(self, i: int, j: int, k: int, index1: int, index2: int, scale: int = 1) -> None:
+        assert self.uvw[i][index1] == [value * scale for value in self.uvw[i][index2]]
+
+        for index in range(self.elements[j]):
+            self.uvw[j][index1][index] += self.uvw[j][index2][index]
+
+        for index in range(self.elements[k]):
+            self.uvw[k][index2][index] -= scale * self.uvw[k][index1][index]
+
+        self.__remove_zeroes()
+
+    def reduce(self, i: int, j: int, k: int, index1: int, index2: int, scale1: int = 1, scale2: int = 1) -> None:
+        assert any(
+            self.uvw[i][index1] == [v * scale1 * s for v in self.uvw[i][index2]] and
+            self.uvw[j][index1] == [v * scale2 * s for v in self.uvw[j][index2]]
+            for s in (1, -1)
+        )
+
+        for index in range(self.elements[k]):
+            self.uvw[k][index1][index] += scale1 * scale2 * self.uvw[k][index2][index]
+
+        self.__remove_at(index2)
+
+    def walk(self, path: List[dict]) -> None:
+        for operator in path:
+            i, j, k = operator["i"], operator["j"], operator["k"]
+            index1, index2 = operator["index1"], operator["index2"]
+
+            if operator["op"] == "flip":
+                self.flip(i, j, k, index1, index2, scale=operator.get("scale", 1))
+            elif operator["op"] == "reduce":
+                self.reduce(i, j, k, index1, index2, scale1=operator.get("scale1", 1), scale2=operator.get("scale2", 1))
+            else:
+                raise ValueError(f'Invalid flip graph operator "{operator["op"]}"')
+
+    def sort_multiplications(self) -> None:
+        indices = sorted(range(self.rank), key=lambda index: self.uvw[0][index] + self.uvw[1][index] + self.uvw[2][index])
+
+        for i, matrix in enumerate(self.uvw):
+            self.uvw[i] = [matrix[index] for index in indices]
+
+    def validate(self) -> bool:
+        for i in range(self.elements[0]):
+            for j in range(self.elements[1]):
+                for k in range(self.elements[2]):
+                    if not self.__validate_equation(i, j, k):
+                        return False
+
+        return True
+
+    def get_ring(self) -> str:
+        values = {value for matrix in self.uvw for row in matrix for value in row}
+
+        if any(isinstance(value, Fraction) and value.denominator != 1 for value in values):
+            return "Q"
+
+        if min(values) == -1 and max(values) == 1:
+            return "ZT"
+
+        return "Z"
+
+    def __validate_equation(self, i: int, j: int, k: int) -> bool:
+        equation = sum(self.uvw[0][index][i] * self.uvw[1][index][j] * self.uvw[2][index][k] for index in range(self.rank))
+
+        i1, i2 = i // self.dimension[1], i % self.dimension[1]
+        j1, j2 = j // self.dimension[2], j % self.dimension[2]
+        k1, k2 = k // self.dimension[0], k % self.dimension[0]
+        target = (i2 == j1) and (i1 == k2) and (j2 == k1)
+
+        return equation == target
+
+    def __add_triplet(self, i: int, j: int, k: int, u: list, v: list, w: list) -> None:
+        self.uvw[i].append(u)
+        self.uvw[j].append(v)
+        self.uvw[k].append(w)
+        self.rank += 1
+
+    def __remove_zeroes(self) -> None:
+        indices = [index for index in range(self.rank) if any(self.uvw[0][index] + self.uvw[1][index] + self.uvw[2][index])]
+        for i, matrix in enumerate(self.uvw):
+            self.uvw[i] = [matrix[index] for index in indices]
+
+        self.rank = len(indices)
+
+    def __remove_at(self, index: int) -> None:
+        assert 0 <= index < self.rank
+
+        for matrix in self.uvw:
+            matrix.pop(index)
+
+        self.rank -= 1
+
+    def __eq__(self, scheme: "Scheme") -> bool:
+        if self.dimension != scheme.dimension or self.rank != scheme.rank:
+            return False
+
+        return self.uvw == scheme.uvw

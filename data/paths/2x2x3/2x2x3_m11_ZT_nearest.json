@@ -1,0 +1,15 @@
+{
+  "title": "nearest",
+  "dimension": [2, 2, 3],
+  "rank": 11,
+  "path": [
+    {"op": "flip", "i": 0, "j": 2, "k": 1, "index1": 0, "index2": 2},
+    {"op": "flip", "i": 2, "j": 0, "k": 1, "index1": 9, "index2": 8},
+    {"op": "flip", "i": 1, "j": 2, "k": 0, "index1": 9, "index2": 3},
+    {"op": "flip", "i": 2, "j": 0, "k": 1, "index1": 2, "index2": 3},
+    {"op": "flip", "i": 0, "j": 2, "k": 1, "index1": 8, "index2": 6},
+    {"op": "flip", "i": 1, "j": 0, "k": 2, "index1": 6, "index2": 3},
+    {"op": "flip", "i": 2, "j": 0, "k": 1, "index1": 7, "index2": 6},
+    {"op": "reduce", "i": 0, "j": 1, "k": 2, "index1": 7, "index2": 1}
+  ]
+}
