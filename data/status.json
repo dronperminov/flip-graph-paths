@@ -90,6 +90,15 @@
     "reductions": 5
   },
   {
+    "path": "data/paths/2x3x6/2x3x6_m30_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 6],
+    "rank": 30,
+    "steps": 44,
+    "flips": 38,
+    "reductions": 6
+  },
+  {
     "path": "data/paths/2x4x4/2x4x4_m26_ZT_nearest.json",
     "title": "nearest",
     "dimension": [2, 4, 4],
@@ -196,6 +205,15 @@
     "steps": 89,
     "flips": 79,
     "reductions": 10
+  },
+  {
+    "path": "data/paths/3x4x5/3x4x5_m47_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 4, 5],
+    "rank": 47,
+    "steps": 103,
+    "flips": 90,
+    "reductions": 13
   },
   {
     "path": "data/paths/4x4x4/4x4x4_m49_ZT_nearest.json",
