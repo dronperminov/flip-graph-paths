@@ -4,16 +4,17 @@ from typing import List
 
 
 class Scheme:
-    def __init__(self, n1: int, n2: int, n3: int, rank: int, u: List[list], v: List[list], w: List[list]) -> None:
+    def __init__(self, n1: int, n2: int, n3: int, rank: int, u: List[list], v: List[list], w: List[list], mod: int) -> None:
         self.dimension = [n1, n2, n3]
         self.elements = [n1 * n2, n2 * n3, n3 * n1]
         self.rank = rank
+        self.mod = mod
 
         assert len(u) == len(v) == len(w) == rank
         self.uvw = [[[matrix[index][j] for j in range(self.elements[i])] for index in range(rank)] for i, matrix in enumerate([u, v, w])]
 
     @classmethod
-    def naive(cls, n1: int, n2: int, n3: int) -> "Scheme":
+    def naive(cls, n1: int, n2: int, n3: int, mod: int) -> "Scheme":
         m = n1 * n2 * n3
         u = [[0 for _ in range(n1 * n2)] for _ in range(m)]
         v = [[0 for _ in range(n2 * n3)] for _ in range(m)]
@@ -27,7 +28,7 @@ class Scheme:
                     v[index][k * n3 + j] = 1
                     w[index][j * n1 + i] = 1
 
-        return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w)
+        return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w, mod=mod)
 
     @classmethod
     def from_json(cls, path: str) -> "Scheme":
@@ -36,20 +37,21 @@ class Scheme:
 
         n1, n2, n3 = data["dimension"]
         m = data["rank"]
+        mod = data.get("mod", 0)
 
         u = [[value for value in row] for row in data["u"]]
         v = [[value for value in row] for row in data["v"]]
         w = [[value for value in row] for row in data["w"]]
-        return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w)
+        return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w, mod=mod)
 
     def flip(self, i: int, j: int, k: int, index1: int, index2: int, scale: int = 1) -> None:
         assert self.uvw[i][index1] == [value * scale for value in self.uvw[i][index2]]
 
         for index in range(self.elements[j]):
-            self.uvw[j][index1][index] += self.uvw[j][index2][index]
+            self.uvw[j][index1][index] = self.__mod_value(self.uvw[j][index1][index] + self.uvw[j][index2][index])
 
         for index in range(self.elements[k]):
-            self.uvw[k][index2][index] -= scale * self.uvw[k][index1][index]
+            self.uvw[k][index2][index] = self.__mod_value(self.uvw[k][index2][index] - scale * self.uvw[k][index1][index])
 
         self.__remove_zeroes()
 
@@ -61,7 +63,7 @@ class Scheme:
         )
 
         for index in range(self.elements[k]):
-            self.uvw[k][index1][index] += scale1 * scale2 * self.uvw[k][index2][index]
+            self.uvw[k][index1][index] = self.__mod_value(self.uvw[k][index1][index] + scale1 * scale2 * self.uvw[k][index2][index])
 
         self.__remove_at(index2)
 
@@ -93,6 +95,9 @@ class Scheme:
         return True
 
     def get_ring(self) -> str:
+        if self.mod != 0:
+            return f"Z{self.mod}"
+
         values = {value for matrix in self.uvw for row in matrix for value in row}
 
         if any(isinstance(value, Fraction) and value.denominator != 1 for value in values):
@@ -111,7 +116,7 @@ class Scheme:
         k1, k2 = k // self.dimension[0], k % self.dimension[0]
         target = (i2 == j1) and (i1 == k2) and (j2 == k1)
 
-        return equation == target
+        return self.__mod_value(equation) == target
 
     def __add_triplet(self, i: int, j: int, k: int, u: list, v: list, w: list) -> None:
         self.uvw[i].append(u)
@@ -133,6 +138,12 @@ class Scheme:
             matrix.pop(index)
 
         self.rank -= 1
+
+    def __mod_value(self, value: int) -> int:
+        if self.mod != 0:
+            value %= self.mod
+
+        return value
 
     def __eq__(self, scheme: "Scheme") -> bool:
         if self.dimension != scheme.dimension or self.rank != scheme.rank:

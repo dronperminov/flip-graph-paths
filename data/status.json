@@ -4,6 +4,7 @@
     "title": "nearest",
     "dimension": [2, 2, 2],
     "rank": 7,
+    "mod": 0,
     "steps": 8,
     "flips": 7,
     "reductions": 1
@@ -13,6 +14,7 @@
     "title": "Strassen-Winograd",
     "dimension": [2, 2, 2],
     "rank": 7,
+    "mod": 0,
     "steps": 9,
     "flips": 8,
     "reductions": 1
@@ -22,6 +24,7 @@
     "title": "Strassen",
     "dimension": [2, 2, 2],
     "rank": 7,
+    "mod": 0,
     "steps": 11,
     "flips": 10,
     "reductions": 1
@@ -31,6 +34,7 @@
     "title": "nearest",
     "dimension": [2, 2, 3],
     "rank": 11,
+    "mod": 0,
     "steps": 8,
     "flips": 7,
     "reductions": 1
@@ -40,6 +44,7 @@
     "title": "nearest",
     "dimension": [2, 3, 3],
     "rank": 15,
+    "mod": 0,
     "steps": 22,
     "flips": 19,
     "reductions": 3
@@ -49,6 +54,7 @@
     "title": "Hopcroft-Kerr",
     "dimension": [2, 3, 3],
     "rank": 15,
+    "mod": 0,
     "steps": 25,
     "flips": 22,
     "reductions": 3
@@ -58,6 +64,7 @@
     "title": "nearest",
     "dimension": [2, 3, 4],
     "rank": 20,
+    "mod": 0,
     "steps": 29,
     "flips": 25,
     "reductions": 4
@@ -67,6 +74,7 @@
     "title": "Hopcroft-Kerr",
     "dimension": [2, 3, 4],
     "rank": 20,
+    "mod": 0,
     "steps": 47,
     "flips": 43,
     "reductions": 4
@@ -76,6 +84,7 @@
     "title": "nearest",
     "dimension": [2, 3, 5],
     "rank": 25,
+    "mod": 0,
     "steps": 38,
     "flips": 33,
     "reductions": 5
@@ -85,6 +94,7 @@
     "title": "Hopcroft-Kerr",
     "dimension": [2, 3, 5],
     "rank": 25,
+    "mod": 0,
     "steps": 99,
     "flips": 94,
     "reductions": 5
@@ -94,6 +104,7 @@
     "title": "nearest",
     "dimension": [2, 3, 6],
     "rank": 30,
+    "mod": 0,
     "steps": 44,
     "flips": 38,
     "reductions": 6
@@ -103,6 +114,7 @@
     "title": "nearest",
     "dimension": [2, 4, 4],
     "rank": 26,
+    "mod": 0,
     "steps": 46,
     "flips": 40,
     "reductions": 6
@@ -112,6 +124,7 @@
     "title": "Hopcroft-Kerr",
     "dimension": [2, 4, 4],
     "rank": 26,
+    "mod": 0,
     "steps": 55,
     "flips": 49,
     "reductions": 6
@@ -121,6 +134,7 @@
     "title": "nearest",
     "dimension": [2, 4, 5],
     "rank": 33,
+    "mod": 0,
     "steps": 56,
     "flips": 49,
     "reductions": 7
@@ -130,6 +144,7 @@
     "title": "nearest",
     "dimension": [3, 3, 3],
     "rank": 23,
+    "mod": 0,
     "steps": 30,
     "flips": 26,
     "reductions": 4
@@ -139,6 +154,7 @@
     "title": "Laderman",
     "dimension": [3, 3, 3],
     "rank": 23,
+    "mod": 0,
     "steps": 36,
     "flips": 32,
     "reductions": 4
@@ -148,6 +164,7 @@
     "title": "Smirnov",
     "dimension": [3, 3, 3],
     "rank": 23,
+    "mod": 0,
     "steps": 56,
     "flips": 52,
     "reductions": 4
@@ -157,6 +174,7 @@
     "title": "nearest",
     "dimension": [3, 3, 4],
     "rank": 29,
+    "mod": 0,
     "steps": 50,
     "flips": 43,
     "reductions": 7
@@ -166,6 +184,7 @@
     "title": "Smirnov",
     "dimension": [3, 3, 4],
     "rank": 29,
+    "mod": 0,
     "steps": 52,
     "flips": 45,
     "reductions": 7
@@ -175,6 +194,7 @@
     "title": "nearest",
     "dimension": [3, 3, 5],
     "rank": 36,
+    "mod": 0,
     "steps": 71,
     "flips": 62,
     "reductions": 9
@@ -184,6 +204,7 @@
     "title": "Smirnov",
     "dimension": [3, 3, 5],
     "rank": 36,
+    "mod": 0,
     "steps": 88,
     "flips": 79,
     "reductions": 9
@@ -193,6 +214,7 @@
     "title": "nearest",
     "dimension": [3, 4, 4],
     "rank": 38,
+    "mod": 0,
     "steps": 79,
     "flips": 69,
     "reductions": 10
@@ -202,6 +224,7 @@
     "title": "Smirnov",
     "dimension": [3, 4, 4],
     "rank": 38,
+    "mod": 0,
     "steps": 89,
     "flips": 79,
     "reductions": 10
@@ -211,15 +234,27 @@
     "title": "nearest",
     "dimension": [3, 4, 5],
     "rank": 47,
+    "mod": 0,
     "steps": 103,
     "flips": 90,
     "reductions": 13
+  },
+  {
+    "path": "data/paths/4x4x4/4x4x4_m47_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [4, 4, 4],
+    "rank": 47,
+    "mod": 2,
+    "steps": 148,
+    "flips": 131,
+    "reductions": 17
   },
   {
     "path": "data/paths/4x4x4/4x4x4_m49_ZT_nearest.json",
     "title": "nearest",
     "dimension": [4, 4, 4],
     "rank": 49,
+    "mod": 0,
     "steps": 120,
     "flips": 105,
     "reductions": 15
@@ -229,6 +264,7 @@
     "title": "Strassen-Winograd ⊗2",
     "dimension": [4, 4, 4],
     "rank": 49,
+    "mod": 0,
     "steps": 135,
     "flips": 120,
     "reductions": 15
@@ -238,8 +274,19 @@
     "title": "Strassen ⊗2",
     "dimension": [4, 4, 4],
     "rank": 49,
+    "mod": 0,
     "steps": 165,
     "flips": 150,
     "reductions": 15
+  },
+  {
+    "path": "data/paths/5x5x5/5x5x5_m93_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [5, 5, 5],
+    "rank": 93,
+    "mod": 2,
+    "steps": 299,
+    "flips": 267,
+    "reductions": 32
   }
 ]

@@ -1,11 +1,11 @@
 # flip-graph-paths
 
-A collection of flip-graph paths connecting the naive matrix-multiplication scheme to known fast schemes (Strassen, Laderman, Smirnov, Hopcroft–Kerr, ...), plus
-the *shortest paths found so far* to a scheme of minimal known rank for each tensor size.
+A collection of flip-graph paths connecting the naive matrix-multiplication scheme to known fast schemes (Strassen, Laderman, Smirnov, Hopcroft-Kerr, ...), plus
+the shortest paths found so far to a scheme of minimal known rank for each tensor size.
 
 ## Motivation
 
-Fast matrix multiplication schemes can be searched for with the flip graph: start from the naive scheme and repeatedly apply *flip* and *reduce* operations
+Fast matrix multiplication schemes can be searched for with the flip graph: start from the naive scheme and repeatedly apply `flip` and `reduce` operations
 (see [Kauers & Moosbauer, 2022](https://arxiv.org/abs/2212.01175)) until a scheme of lower rank is found. In practice this search is usually run as a random
 walk, and random walks find reductions very slowly — most of the walk is spent flipping without making progress.
 
@@ -17,8 +17,9 @@ purely random.
 Two kinds of paths are collected:
 
 - `nearest` — the shortest path to a reduced scheme of minimal rank found so far for a given tensor size. Except for `(2, 2, 2: 7)`, minimality of the rank is
-  not proven anywhere here — "nearest" only means "the best found during this search", not an optimal/certified bound.
-- Paths to specific schemes (Strassen, Laderman, Smirnov, Hopcroft–Kerr, ...), for comparison against the "nearest" paths above.
+  not proven anywhere here — "nearest" only means "the best found during this search", not an optimal/certified bound. Most of these are schemes over `Z`
+  (coefficients required to work for any ring), but a few are only valid over `Z/mod` for some modulus (currently `mod = 2`, with `mod = 3` planned).
+- Paths to specific schemes (Strassen, Laderman, Smirnov, Hopcroft-Kerr, ...), for comparison against the "nearest" paths above.
 
 ## Results
 
@@ -29,42 +30,49 @@ Two kinds of paths are collected:
 
 (minimality of rank is not proven except for `(2, 2, 2: 7)`)
 
-|    dimension    | steps | flips | reductions | flips / reductions | title                |
-|:---------------:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
-| `(2, 2, 2: 7)`  |   8   |   7   |     1      |      7.00000       | nearest              |
-| `(2, 2, 3: 11)` |   8   |   7   |     1      |      7.00000       | nearest              |
-| `(2, 3, 3: 15)` |  22   |  19   |     3      |      6.33333       | nearest              |
-| `(2, 3, 4: 20)` |  29   |  25   |     4      |      6.25000       | nearest              |
-| `(2, 3, 5: 25)` |  38   |  33   |     5      |      6.60000       | nearest              |
-| `(2, 3, 6: 30)` |  44   |  38   |     6      |      6.33333       | nearest              |
-| `(2, 4, 4: 26)` |  46   |  40   |     6      |      6.66667       | nearest              |
-| `(2, 4, 5: 33)` |  56   |  49   |     7      |      7.00000       | nearest              |
-| `(3, 3, 3: 23)` |  30   |  26   |     4      |      6.50000       | nearest              |
-| `(3, 3, 4: 29)` |  50   |  43   |     7      |      6.14286       | nearest              |
-| `(3, 3, 5: 36)` |  71   |  62   |     9      |      6.88889       | nearest              |
-| `(3, 4, 4: 38)` |  79   |  69   |     10     |      6.90000       | nearest              |
-| `(3, 4, 5: 47)` |  103  |  90   |     13     |      6.92308       | nearest              |
-| `(4, 4, 4: 49)` |  120  |  105  |     15     |      7.00000       | nearest              |
+|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
+|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
+| `(2, 2, 2: 7)`  | `ZT` |   8   |   7   |     1      |      7.00000       | nearest              |
+| `(2, 2, 3: 11)` | `ZT` |   8   |   7   |     1      |      7.00000       | nearest              |
+| `(2, 3, 3: 15)` | `ZT` |  22   |  19   |     3      |      6.33333       | nearest              |
+| `(2, 3, 4: 20)` | `ZT` |  29   |  25   |     4      |      6.25000       | nearest              |
+| `(2, 3, 5: 25)` | `ZT` |  38   |  33   |     5      |      6.60000       | nearest              |
+| `(2, 3, 6: 30)` | `ZT` |  44   |  38   |     6      |      6.33333       | nearest              |
+| `(2, 4, 4: 26)` | `ZT` |  46   |  40   |     6      |      6.66667       | nearest              |
+| `(2, 4, 5: 33)` | `ZT` |  56   |  49   |     7      |      7.00000       | nearest              |
+| `(3, 3, 3: 23)` | `ZT` |  30   |  26   |     4      |      6.50000       | nearest              |
+| `(3, 3, 4: 29)` | `ZT` |  50   |  43   |     7      |      6.14286       | nearest              |
+| `(3, 3, 5: 36)` | `ZT` |  71   |  62   |     9      |      6.88889       | nearest              |
+| `(3, 4, 4: 38)` | `ZT` |  79   |  69   |     10     |      6.90000       | nearest              |
+| `(3, 4, 5: 47)` | `ZT` |  103  |  90   |     13     |      6.92308       | nearest              |
+| `(4, 4, 4: 49)` | `ZT` |  120  |  105  |     15     |      7.00000       | nearest              |
+
+### Schemes valid only over `Z/mod`
+
+|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
+|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
+| `(4, 4, 4: 47)` | `Z2` |  148  |  131  |     17     |      7.70588       | nearest              |
+| `(5, 5, 5: 93)` | `Z2` |  299  |  267  |     32     |      8.34375       | nearest              |
 
 ### Paths to other classical schemes
 
-|    dimension    | steps | flips | reductions | flips / reductions | title                |
-|:---------------:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
-| `(2, 2, 2: 7)`  |   9   |   8   |     1      |      8.00000       | Strassen-Winograd    |
-| `(2, 2, 2: 7)`  |  11   |  10   |     1      |      10.00000      | Strassen             |
-| `(2, 3, 3: 15)` |  25   |  22   |     3      |      7.33333       | Hopcroft-Kerr        |
-| `(2, 3, 4: 20)` |  47   |  43   |     4      |      10.75000      | Hopcroft-Kerr        |
-| `(2, 3, 5: 25)` |  99   |  94   |     5      |      18.80000      | Hopcroft-Kerr        |
-| `(2, 4, 4: 26)` |  55   |  49   |     6      |      8.16667       | Hopcroft-Kerr        |
-| `(3, 3, 3: 23)` |  36   |  32   |     4      |      8.00000       | Laderman             |
-| `(3, 3, 3: 23)` |  56   |  52   |     4      |      13.00000      | Smirnov              |
-| `(3, 3, 4: 29)` |  52   |  45   |     7      |      6.42857       | Smirnov              |
-| `(3, 3, 5: 36)` |  88   |  79   |     9      |      8.77778       | Smirnov              |
-| `(3, 4, 4: 38)` |  89   |  79   |     10     |      7.90000       | Smirnov              |
-| `(4, 4, 4: 49)` |  135  |  120  |     15     |      8.00000       | Strassen-Winograd ⊗2 |
-| `(4, 4, 4: 49)` |  165  |  150  |     15     |      10.00000      | Strassen ⊗2          |
+|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
+|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
+| `(2, 2, 2: 7)`  | `ZT` |   9   |   8   |     1      |      8.00000       | Strassen-Winograd    |
+| `(2, 2, 2: 7)`  | `ZT` |  11   |  10   |     1      |      10.00000      | Strassen             |
+| `(2, 3, 3: 15)` | `ZT` |  25   |  22   |     3      |      7.33333       | Hopcroft-Kerr        |
+| `(2, 3, 4: 20)` | `ZT` |  47   |  43   |     4      |      10.75000      | Hopcroft-Kerr        |
+| `(2, 3, 5: 25)` | `ZT` |  99   |  94   |     5      |      18.80000      | Hopcroft-Kerr        |
+| `(2, 4, 4: 26)` | `ZT` |  55   |  49   |     6      |      8.16667       | Hopcroft-Kerr        |
+| `(3, 3, 3: 23)` | `ZT` |  36   |  32   |     4      |      8.00000       | Laderman             |
+| `(3, 3, 3: 23)` | `ZT` |  56   |  52   |     4      |      13.00000      | Smirnov              |
+| `(3, 3, 4: 29)` | `ZT` |  52   |  45   |     7      |      6.42857       | Smirnov              |
+| `(3, 3, 5: 36)` | `ZT` |  88   |  79   |     9      |      8.77778       | Smirnov              |
+| `(3, 4, 4: 38)` | `ZT` |  89   |  79   |     10     |      7.90000       | Smirnov              |
+| `(4, 4, 4: 49)` | `ZT` |  135  |  120  |     15     |      8.00000       | Strassen-Winograd ⊗2 |
+| `(4, 4, 4: 49)` | `ZT` |  165  |  150  |     15     |      10.00000      | Strassen ⊗2          |
 
-Both tables are generated by [`update_status.py`](update_status.py), which replays and validates every path under `data/paths`, rebuilds
+All tables above are generated by [`update_status.py`](update_status.py), which replays and validates every path under `data/paths`, rebuilds
 [`data/status.json`](data/status.json), and prints these tables from it — run it to reproduce them, or after adding new data (see below).
 
 ## Repository layout
@@ -77,7 +85,7 @@ data/
 src/
   scheme.py                   # Scheme: construction, flip/reduce, validation
   json_depth_stringifier.py   # compact JSON writer used for status.json
-update_status.py              # validates data/paths/**, rebuilds data/status.json, and prints the two tables above
+update_status.py              # validates data/paths/**, rebuilds data/status.json, and prints the tables above
 ```
 
 ### Scheme format (`data/schemes/**/*.json`)
@@ -90,13 +98,16 @@ A scheme of rank `r` for an `(n1, n2, n3)` tensor is stored as three `r x (n_a *
   "rank": 7,
   "ring": "ZT",
   "nnz": 36,
+  "mod": 0,
   "u": [[1, 0, 0, 1], ...],
   "v": [[1, 0, 0, 1], ...],
   "w": [[1, 0, 0, 1], ...]
 }
 ```
 
-`ring` is `"ZT"` for schemes using only coefficients in `{-1, 0, 1}`, `"Z"` for integer coefficients, and `"Q"` for schemes requiring rational coefficients.
+`ring` is `"ZT"` for schemes using only coefficients in `{-1, 0, 1}`, `"Z"` for integer coefficients, `"Q"` for schemes requiring rational coefficients, or
+`"Z<mod>"` (e.g. `"Z2"`) for a scheme that is only required to be correct modulo `mod`. `mod` is an optional top-level key: it defaults to `0` (ordinary
+`ZT`/`Z`/`Q` arithmetic) and can be set to `2`, `3`, etc. to mean all arithmetic, including validation, is done modulo that value instead.
 
 ### Path format (`data/paths/**/*.json`)
 
@@ -107,12 +118,16 @@ A path is a list of flip-graph operations applied to `Scheme.naive(n1, n2, n3)`:
   "title": "nearest",
   "dimension": [2, 2, 2],
   "rank": 7,
+  "mod": 0,
   "path": [
     {"op": "flip", "i": 1, "j": 0, "k": 2, "index1": 4, "index2": 0},
     {"op": "reduce", "i": 1, "j": 2, "k": 0, "index1": 5, "index2": 1}
   ]
 }
 ```
+
+`mod` is an optional top-level key, same meaning as on a scheme: it defaults to `0`, meaning `Scheme.naive(n1, n2, n3)` (plain `Z`/`Q`) is the starting point,
+and can be set to `2`, `3`, etc. to start instead from `Scheme.naive(n1, n2, n3, mod=mod)`.
 
 For two triplets `index1 = (a₁, b₁, c₁)`, `index2 = (a₂, b₂, c₂)` (where `a, b, c` are their `i`-, `j`-, `k`-components respectively):
 
@@ -136,7 +151,7 @@ checked against that file; otherwise only the final `"rank"` is checked.
 ```bash
 # replay every path in data/paths, validate it against the naive scheme
 # (and against data/schemes when a "scheme" field is present),
-# rebuild data/status.json, and print the two tables above
+# rebuild data/status.json, and print the tables above
 python3 update_status.py
 ```
 

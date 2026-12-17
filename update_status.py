@@ -27,6 +27,7 @@ def analyze_paths() -> List[dict]:
             data = json.load(f)
 
         dimension = data["dimension"]
+        mod = data.get("mod", 0)
 
         if "scheme" in data:
             scheme = Scheme.from_json(f'data/{data["scheme"]}')
@@ -41,6 +42,7 @@ def analyze_paths() -> List[dict]:
             "title": data["title"],
             "dimension": dimension,
             "rank": rank,
+            "mod": mod,
             "steps": len(data["path"]),
             "flips": sum(1 for operator in data["path"] if operator["op"] == "flip"),
             "reductions": sum(1 for operator in data["path"] if operator["op"] == "reduce")
@@ -63,25 +65,27 @@ def validate_path(s: Scheme, data: dict) -> None:
 
 def show_flip_path_row(data: dict) -> None:
     n1, n2, n3 = data["dimension"]
-    s = Scheme.naive(n1, n2, n3)
+    mod = data.get("mod", 0)
+    s = Scheme.naive(n1, n2, n3, mod=mod)
     s.walk(data["path"])
 
     validate_path(s, data=data)
 
     size = f"`({n1}, {n2}, {n3}: {s.rank})`"
+    ring = f"`{s.get_ring()}`"
     steps = len(data["path"])
     flips = sum(1 for operator in data["path"] if operator["op"] == "flip")
     reductions = sum(1 for operator in data["path"] if operator["op"] == "reduce")
     fr = flips / reductions
     title = data["title"]
 
-    print(f"| {size:^15} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {title:20} |")
+    print(f"| {size:^15} | {ring} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {title:20} |")
 
 
 def show_flip_paths_table(paths: List[str], label: str) -> None:
     print(f"\n{label}")
-    print("|    dimension    | steps | flips | reductions | flips / reductions | title                |")
-    print("|:---------------:|:-----:|:-----:|:----------:|:------------------:|:---------------------|")
+    print("|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |")
+    print("|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|")
 
     for path in paths:
         with open(path, "r", encoding="utf-8") as f:
@@ -97,11 +101,18 @@ def main():
     with open("data/status.json", "w", encoding="utf-8") as f:
         f.write(stringifier.stringify(status, depth=0, max_depth=2, indent=2))
 
-    nearest = [data["path"] for data in status if data["title"] == "nearest"]
-    other_paths = [data["path"] for data in status if data["title"] != "nearest"]
+    nearest, nearest_mod, other_paths = [], [], []
+    for data in status:
+        if data["title"] != "nearest":
+            other_paths.append(data["path"])
+        elif data["mod"] != 0:
+            nearest_mod.append(data["path"])
+        else:
+            nearest.append(data["path"])
 
-    show_flip_paths_table(paths=nearest, label="Nearest:")
-    show_flip_paths_table(paths=other_paths, label="Other schemes")
+    show_flip_paths_table(paths=nearest, label="### Nearest schemes found\n")
+    show_flip_paths_table(paths=nearest_mod, label="### Schemes valid only over `Z/mod`\n")
+    show_flip_paths_table(paths=other_paths, label="### Paths to other classical schemes\n")
 
 
 if __name__ == '__main__':
