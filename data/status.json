@@ -94,8 +94,8 @@
     "title": "nearest",
     "dimension": [2, 4, 4],
     "rank": 26,
-    "steps": 48,
-    "flips": 42,
+    "steps": 46,
+    "flips": 40,
     "reductions": 6
   },
   {
@@ -108,12 +108,12 @@
     "reductions": 6
   },
   {
-    "path": "data/paths/2x4x5/2x4x5_m33_nearest.json",
+    "path": "data/paths/2x4x5/2x4x5_m33_ZT_nearest.json",
     "title": "nearest",
     "dimension": [2, 4, 5],
     "rank": 33,
-    "steps": 64,
-    "flips": 57,
+    "steps": 56,
+    "flips": 49,
     "reductions": 7
   },
   {
@@ -139,8 +139,8 @@
     "title": "Smirnov",
     "dimension": [3, 3, 3],
     "rank": 23,
-    "steps": 75,
-    "flips": 71,
+    "steps": 56,
+    "flips": 52,
     "reductions": 4
   },
   {
@@ -166,8 +166,8 @@
     "title": "nearest",
     "dimension": [3, 3, 5],
     "rank": 36,
-    "steps": 75,
-    "flips": 66,
+    "steps": 71,
+    "flips": 62,
     "reductions": 9
   },
   {
@@ -184,8 +184,8 @@
     "title": "nearest",
     "dimension": [3, 4, 4],
     "rank": 38,
-    "steps": 83,
-    "flips": 73,
+    "steps": 79,
+    "flips": 69,
     "reductions": 10
   },
   {
