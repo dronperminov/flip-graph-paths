@@ -108,6 +108,15 @@
     "reductions": 6
   },
   {
+    "path": "data/paths/2x4x5/2x4x5_m33_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 4, 5],
+    "rank": 33,
+    "steps": 64,
+    "flips": 57,
+    "reductions": 7
+  },
+  {
     "path": "data/paths/3x3x3/3x3x3_m23_ZT_nearest.json",
     "title": "nearest",
     "dimension": [3, 3, 3],
@@ -157,8 +166,8 @@
     "title": "nearest",
     "dimension": [3, 3, 5],
     "rank": 36,
-    "steps": 76,
-    "flips": 67,
+    "steps": 75,
+    "flips": 66,
     "reductions": 9
   },
   {
