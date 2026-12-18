@@ -61,7 +61,7 @@ def analyze_paths() -> List[dict]:
             "longest_flips": get_longest_flips(data["path"])
         })
 
-    return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"]))
+    return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"], row["mod"]))
 
 
 def validate_path(s: Scheme, data: dict) -> None:
@@ -130,6 +130,7 @@ def main():
     show_flip_paths_table(paths=nearest, label="### Nearest schemes found\n")
     show_flip_paths_table(paths=nearest_mod, label="### Schemes valid only over `Z/mod`\n")
     show_flip_paths_table(paths=other_paths, label="### Paths to other classical schemes\n")
+    show_flip_paths_table(paths=[row["path"] for row in status], label="### All schemes\n")
 
 
 if __name__ == '__main__':
