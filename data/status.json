@@ -280,6 +280,16 @@
     "reductions": 15
   },
   {
+    "path": "data/paths/4x4x5/4x4x5_m61_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [4, 4, 5],
+    "rank": 61,
+    "mod": 2,
+    "steps": 197,
+    "flips": 178,
+    "reductions": 19
+  },
+  {
     "path": "data/paths/5x5x5/5x5x5_m93_Z2_nearest.json",
     "title": "nearest",
     "dimension": [5, 5, 5],

@@ -52,6 +52,7 @@ Two kinds of paths are collected:
 |    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
 |:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
 | `(4, 4, 4: 47)` | `Z2` |  148  |  131  |     17     |      7.70588       | nearest              |
+| `(4, 4, 5: 61)` | `Z2` |  197  |  178  |     19     |      9.36842       | nearest              |
 | `(5, 5, 5: 93)` | `Z2` |  299  |  267  |     32     |      8.34375       | nearest              |
 
 ### Paths to other classical schemes
