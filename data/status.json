@@ -346,10 +346,10 @@
     "dimension": [3, 5, 5],
     "rank": 58,
     "mod": 2,
-    "steps": 132,
-    "flips": 115,
+    "steps": 130,
+    "flips": 113,
     "reductions": 17,
-    "longest_flips": 13
+    "longest_flips": 17
   },
   {
     "path": "data/paths/3x5x5/3x5x5_m58_ZT_nearest.json",
