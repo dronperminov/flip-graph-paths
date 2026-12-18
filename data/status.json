@@ -220,6 +220,17 @@
     "longest_flips": 8
   },
   {
+    "path": "data/paths/3x3x3/3x3x3_m23_Z2_Smirnov.json",
+    "title": "Smirnov",
+    "dimension": [3, 3, 3],
+    "rank": 23,
+    "mod": 2,
+    "steps": 41,
+    "flips": 37,
+    "reductions": 4,
+    "longest_flips": 21
+  },
+  {
     "path": "data/paths/3x3x3/3x3x3_m23_ZT_Smirnov.json",
     "title": "Smirnov",
     "dimension": [3, 3, 3],

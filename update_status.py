@@ -67,6 +67,9 @@ def analyze_paths() -> List[dict]:
 def validate_path(s: Scheme, data: dict) -> None:
     if "scheme" in data:
         target = Scheme.from_json(f'data/{data["scheme"]}')
+        if data.get("mod", 0) != 0:
+            target = target.to_mod(mod=data["mod"])
+
         s.sort_multiplications()
         target.sort_multiplications()
         assert s == target
@@ -117,12 +120,12 @@ def main():
 
     nearest, nearest_mod, other_paths = [], [], []
     for data in status:
-        if data["title"] != "nearest":
-            other_paths.append(data["path"])
-        elif data["mod"] != 0:
+        if data["mod"] != 0:
             nearest_mod.append(data["path"])
-        else:
+        elif data["title"] == "nearest":
             nearest.append(data["path"])
+        else:
+            other_paths.append(data["path"])
 
     show_flip_paths_table(paths=nearest, label="### Nearest schemes found\n")
     show_flip_paths_table(paths=nearest_mod, label="### Schemes valid only over `Z/mod`\n")

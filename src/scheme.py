@@ -48,10 +48,10 @@ class Scheme:
         assert self.uvw[i][index1] == [value * scale for value in self.uvw[i][index2]]
 
         for index in range(self.elements[j]):
-            self.uvw[j][index1][index] = self.__mod_value(self.uvw[j][index1][index] + self.uvw[j][index2][index])
+            self.uvw[j][index1][index] = self.__mod_value(self.uvw[j][index1][index] + self.uvw[j][index2][index], mod=self.mod)
 
         for index in range(self.elements[k]):
-            self.uvw[k][index2][index] = self.__mod_value(self.uvw[k][index2][index] - scale * self.uvw[k][index1][index])
+            self.uvw[k][index2][index] = self.__mod_value(self.uvw[k][index2][index] - scale * self.uvw[k][index1][index], mod=self.mod)
 
         self.__remove_zeroes()
 
@@ -63,7 +63,7 @@ class Scheme:
         )
 
         for index in range(self.elements[k]):
-            self.uvw[k][index1][index] = self.__mod_value(self.uvw[k][index1][index] + scale1 * scale2 * self.uvw[k][index2][index])
+            self.uvw[k][index1][index] = self.__mod_value(self.uvw[k][index1][index] + scale1 * scale2 * self.uvw[k][index2][index], mod=self.mod)
 
         self.__remove_at(index2)
 
@@ -71,9 +71,9 @@ class Scheme:
         u1 = [value for value in self.uvw[i][index1]]
         v2 = [value for value in self.uvw[j][index2]]
 
-        u = [self.__mod_value(self.uvw[i][index2][index] - scale1 * self.uvw[i][index1][index]) for index in range(self.elements[i])]
-        v = [self.__mod_value(self.uvw[j][index1][index] + scale2 * self.uvw[j][index2][index]) for index in range(self.elements[j])]
-        w = [self.__mod_value(scale1 * self.uvw[k][index2][index] - scale2 * self.uvw[k][index1][index]) for index in range(self.elements[k])]
+        u = [self.__mod_value(self.uvw[i][index2][index] - scale1 * self.uvw[i][index1][index], mod=self.mod) for index in range(self.elements[i])]
+        v = [self.__mod_value(self.uvw[j][index1][index] + scale2 * self.uvw[j][index2][index], mod=self.mod) for index in range(self.elements[j])]
+        w = [self.__mod_value(scale1 * self.uvw[k][index2][index] - scale2 * self.uvw[k][index1][index], mod=self.mod) for index in range(self.elements[k])]
 
         self.uvw[j][index1] = v
         self.uvw[i][index2] = u
@@ -120,6 +120,14 @@ class Scheme:
 
         return "Z"
 
+    def to_mod(self, mod: int) -> "Scheme":
+        if self.mod != 0 and self.mod != mod:
+            raise ValueError(f"Unable convert scheme in mod {self.mod} to mod {mod}")
+
+        n1, n2, n3 = self.dimension
+        u, v, w = [[[self.__mod_value(value, mod=mod) for value in row] for row in matrix] for matrix in self.uvw]
+        return Scheme(n1=n1, n2=n2, n3=n3, rank=self.rank, u=u, v=v, w=w, mod=mod)
+
     def __validate_equation(self, i: int, j: int, k: int) -> bool:
         equation = sum(self.uvw[0][index][i] * self.uvw[1][index][j] * self.uvw[2][index][k] for index in range(self.rank))
 
@@ -128,7 +136,7 @@ class Scheme:
         k1, k2 = k // self.dimension[0], k % self.dimension[0]
         target = (i2 == j1) and (i1 == k2) and (j2 == k1)
 
-        return self.__mod_value(equation) == target
+        return self.__mod_value(equation, mod=self.mod) == target
 
     def __add_triplet(self, i: int, j: int, k: int, u: list, v: list, w: list) -> None:
         self.uvw[i].append(u)
@@ -151,9 +159,9 @@ class Scheme:
 
         self.rank -= 1
 
-    def __mod_value(self, value: int) -> int:
-        if self.mod != 0:
-            value %= self.mod
+    def __mod_value(self, value: int, mod: int) -> int:
+        if mod != 0:
+            value %= mod
 
         return value
 
