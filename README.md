@@ -16,9 +16,10 @@ purely random.
 
 Two kinds of paths are collected:
 
-- `nearest` — the shortest path to a reduced scheme of minimal rank found so far for a given tensor size. Except for `(2, 2, 2: 7)`, minimality of the rank is
-  not proven anywhere here — "nearest" only means "the best found during this search", not an optimal/certified bound. Most of these are schemes over `Z`
-  (coefficients required to work for any ring), but a few are only valid over `Z/mod` for some modulus (currently `mod = 2`, with `mod = 3` planned).
+- `nearest` — the shortest path found so far to a scheme of some known rank for a given tensor size: a rank that isn't always the best possible over a
+  general field, but is the best known for the ring that particular scheme lives in. "nearest" describes the path (the best found during this search), not
+  a claim about the rank itself. Most of these are schemes over `Z` (coefficients required to work for any ring), but a few are only valid over `Z/mod` for
+  some modulus (currently `mod = 2`, with `mod = 3` planned).
 - Paths to specific schemes (Strassen, Laderman, Smirnov, Hopcroft-Kerr, ...), for comparison against the "nearest" paths above.
 
 ## Results
@@ -28,7 +29,7 @@ Two kinds of paths are collected:
 
 ### Nearest schemes found
 
-(minimality of rank is not proven except for `(2, 2, 2: 7)`)
+(the ranks shown are the best known for each scheme's own ring, not necessarily optimal over a general field)
 
 |    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
 |:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
