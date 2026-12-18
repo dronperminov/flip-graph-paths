@@ -67,6 +67,18 @@ class Scheme:
 
         self.__remove_at(index2)
 
+    def plus(self, i: int, j: int, k: int, index1: int, index2: int, scale1: int = 1, scale2: int = 1) -> None:
+        u1 = [value for value in self.uvw[i][index1]]
+        v2 = [value for value in self.uvw[j][index2]]
+
+        u = [self.__mod_value(self.uvw[i][index2][index] - scale1 * self.uvw[i][index1][index]) for index in range(self.elements[i])]
+        v = [self.__mod_value(self.uvw[j][index1][index] + scale2 * self.uvw[j][index2][index]) for index in range(self.elements[j])]
+        w = [self.__mod_value(scale1 * self.uvw[k][index2][index] - scale2 * self.uvw[k][index1][index]) for index in range(self.elements[k])]
+
+        self.uvw[j][index1] = v
+        self.uvw[i][index2] = u
+        self.__add_triplet(i, j, k, u1, v2, w)
+
     def walk(self, path: List[dict]) -> None:
         for operator in path:
             i, j, k = operator["i"], operator["j"], operator["k"]
