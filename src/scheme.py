@@ -45,7 +45,7 @@ class Scheme:
         return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w, mod=mod)
 
     def flip(self, i: int, j: int, k: int, index1: int, index2: int, scale: int = 1) -> None:
-        assert self.uvw[i][index1] == [value * scale for value in self.uvw[i][index2]]
+        assert self.uvw[i][index1] == [self.__mod_value(value * scale, mod=self.mod) for value in self.uvw[i][index2]]
 
         for index in range(self.elements[j]):
             self.uvw[j][index1][index] = self.__mod_value(self.uvw[j][index1][index] + self.uvw[j][index2][index], mod=self.mod)
@@ -57,8 +57,8 @@ class Scheme:
 
     def reduce(self, i: int, j: int, k: int, index1: int, index2: int, scale1: int = 1, scale2: int = 1) -> None:
         assert any(
-            self.uvw[i][index1] == [v * scale1 * s for v in self.uvw[i][index2]] and
-            self.uvw[j][index1] == [v * scale2 * s for v in self.uvw[j][index2]]
+            self.uvw[i][index1] == [self.__mod_value(v * scale1 * s, mod=self.mod) for v in self.uvw[i][index2]] and
+            self.uvw[j][index1] == [self.__mod_value(v * scale2 * s, mod=self.mod) for v in self.uvw[j][index2]]
             for s in (1, -1)
         )
 
