@@ -17,6 +17,18 @@ def get_paths(paths_dir: str) -> List[str]:
     return paths
 
 
+def get_longest_flips(path: List[dict]) -> int:
+    prev = 0
+    max_length = 0
+
+    for i, row in enumerate(path):
+        if row["op"] == "reduce":
+            max_length = max(max_length, i - prev)
+            prev = i + 1
+
+    return max_length
+
+
 def analyze_paths() -> List[dict]:
     status = []
 
@@ -45,7 +57,8 @@ def analyze_paths() -> List[dict]:
             "mod": mod,
             "steps": len(data["path"]),
             "flips": sum(1 for operator in data["path"] if operator["op"] == "flip"),
-            "reductions": sum(1 for operator in data["path"] if operator["op"] == "reduce")
+            "reductions": sum(1 for operator in data["path"] if operator["op"] == "reduce"),
+            "longest_flips": get_longest_flips(data["path"])
         })
 
     return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"]))
@@ -77,15 +90,16 @@ def show_flip_path_row(data: dict) -> None:
     flips = sum(1 for operator in data["path"] if operator["op"] == "flip")
     reductions = sum(1 for operator in data["path"] if operator["op"] == "reduce")
     fr = flips / reductions
+    longest_flips = get_longest_flips(data["path"])
     title = data["title"]
 
-    print(f"| {size:^15} | {ring} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {title:20} |")
+    print(f"| {size:^15} | {ring} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {longest_flips:^13} | {title:20} |")
 
 
 def show_flip_paths_table(paths: List[str], label: str) -> None:
     print(f"\n{label}")
-    print("|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |")
-    print("|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|")
+    print("|    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips | title                |")
+    print("|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|:---------------------|")
 
     for path in paths:
         with open(path, "r", encoding="utf-8") as f:

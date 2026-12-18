@@ -26,53 +26,55 @@ Two kinds of paths are collected:
 
 `steps` is the total number of flip-graph operations in the path, split into `flips` and `reductions` (a reduction is the step that actually lowers the rank).
 `flips / reductions` is included as a rough measure of "how much flipping it takes to earn one reduction" — the lower, the more directed the path.
+`longest flips` is the maximum length of a flips sequence before a reduction occurs.
 
 ### Nearest schemes found
 
 (the ranks shown are the best known for each scheme's own ring, not necessarily optimal over a general field)
 
-|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
-|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
-| `(2, 2, 2: 7)`  | `ZT` |   8   |   7   |     1      |      7.00000       | nearest              |
-| `(2, 2, 3: 11)` | `ZT` |   8   |   7   |     1      |      7.00000       | nearest              |
-| `(2, 3, 3: 15)` | `ZT` |  22   |  19   |     3      |      6.33333       | nearest              |
-| `(2, 3, 4: 20)` | `ZT` |  29   |  25   |     4      |      6.25000       | nearest              |
-| `(2, 3, 5: 25)` | `ZT` |  38   |  33   |     5      |      6.60000       | nearest              |
-| `(2, 3, 6: 30)` | `ZT` |  44   |  38   |     6      |      6.33333       | nearest              |
-| `(2, 4, 4: 26)` | `ZT` |  46   |  40   |     6      |      6.66667       | nearest              |
-| `(2, 4, 5: 33)` | `ZT` |  56   |  49   |     7      |      7.00000       | nearest              |
-| `(3, 3, 3: 23)` | `ZT` |  30   |  26   |     4      |      6.50000       | nearest              |
-| `(3, 3, 4: 29)` | `ZT` |  50   |  43   |     7      |      6.14286       | nearest              |
-| `(3, 3, 5: 36)` | `ZT` |  71   |  62   |     9      |      6.88889       | nearest              |
-| `(3, 4, 4: 38)` | `ZT` |  79   |  69   |     10     |      6.90000       | nearest              |
-| `(3, 4, 5: 47)` | `ZT` |  103  |  90   |     13     |      6.92308       | nearest              |
-| `(4, 4, 4: 49)` | `ZT` |  120  |  105  |     15     |      7.00000       | nearest              |
+|    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips | title                |
+|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|:---------------------|
+| `(2, 2, 2: 7)`  | `ZT` |   8   |   7   |     1      |      7.00000       |       7       | nearest              |
+| `(2, 2, 3: 11)` | `ZT` |   8   |   7   |     1      |      7.00000       |       7       | nearest              |
+| `(2, 3, 3: 15)` | `ZT` |  22   |  19   |     3      |      6.33333       |      10       | nearest              |
+| `(2, 3, 4: 20)` | `ZT` |  29   |  25   |     4      |      6.25000       |      10       | nearest              |
+| `(2, 3, 5: 25)` | `ZT` |  38   |  33   |     5      |      6.60000       |      11       | nearest              |
+| `(2, 3, 6: 30)` | `ZT` |  44   |  38   |     6      |      6.33333       |      12       | nearest              |
+| `(2, 4, 4: 26)` | `ZT` |  46   |  40   |     6      |      6.66667       |      14       | nearest              |
+| `(2, 4, 5: 33)` | `ZT` |  56   |  49   |     7      |      7.00000       |       9       | nearest              |
+| `(2, 4, 6: 39)` | `ZT` |  105  |  96   |     9      |      10.66667      |      20       | nearest              |
+| `(3, 3, 3: 23)` | `ZT` |  30   |  26   |     4      |      6.50000       |      10       | nearest              |
+| `(3, 3, 4: 29)` | `ZT` |  50   |  43   |     7      |      6.14286       |      11       | nearest              |
+| `(3, 3, 5: 36)` | `ZT` |  71   |  62   |     9      |      6.88889       |      13       | nearest              |
+| `(3, 4, 4: 38)` | `ZT` |  79   |  69   |     10     |      6.90000       |      13       | nearest              |
+| `(3, 4, 5: 47)` | `ZT` |  103  |  90   |     13     |      6.92308       |      15       | nearest              |
+| `(4, 4, 4: 49)` | `ZT` |  120  |  105  |     15     |      7.00000       |       7       | nearest              |
 
 ### Schemes valid only over `Z/mod`
 
-|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
-|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
-| `(4, 4, 4: 47)` | `Z2` |  148  |  131  |     17     |      7.70588       | nearest              |
-| `(4, 4, 5: 61)` | `Z2` |  197  |  178  |     19     |      9.36842       | nearest              |
-| `(5, 5, 5: 93)` | `Z2` |  299  |  267  |     32     |      8.34375       | nearest              |
+|    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips | title                |
+|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|:---------------------|
+| `(4, 4, 4: 47)` | `Z2` |  148  |  131  |     17     |      7.70588       |      12       | nearest              |
+| `(4, 4, 5: 61)` | `Z2` |  192  |  173  |     19     |      9.10526       |      30       | nearest              |
+| `(5, 5, 5: 93)` | `Z2` |  299  |  267  |     32     |      8.34375       |      23       | nearest              |
 
 ### Paths to other classical schemes
 
-|    dimension    | ring | steps | flips | reductions | flips / reductions | title                |
-|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:---------------------|
-| `(2, 2, 2: 7)`  | `ZT` |   9   |   8   |     1      |      8.00000       | Strassen-Winograd    |
-| `(2, 2, 2: 7)`  | `ZT` |  11   |  10   |     1      |      10.00000      | Strassen             |
-| `(2, 3, 3: 15)` | `ZT` |  25   |  22   |     3      |      7.33333       | Hopcroft-Kerr        |
-| `(2, 3, 4: 20)` | `ZT` |  47   |  43   |     4      |      10.75000      | Hopcroft-Kerr        |
-| `(2, 3, 5: 25)` | `ZT` |  99   |  94   |     5      |      18.80000      | Hopcroft-Kerr        |
-| `(2, 4, 4: 26)` | `ZT` |  55   |  49   |     6      |      8.16667       | Hopcroft-Kerr        |
-| `(3, 3, 3: 23)` | `ZT` |  36   |  32   |     4      |      8.00000       | Laderman             |
-| `(3, 3, 3: 23)` | `ZT` |  56   |  52   |     4      |      13.00000      | Smirnov              |
-| `(3, 3, 4: 29)` | `ZT` |  52   |  45   |     7      |      6.42857       | Smirnov              |
-| `(3, 3, 5: 36)` | `ZT` |  88   |  79   |     9      |      8.77778       | Smirnov              |
-| `(3, 4, 4: 38)` | `ZT` |  89   |  79   |     10     |      7.90000       | Smirnov              |
-| `(4, 4, 4: 49)` | `ZT` |  135  |  120  |     15     |      8.00000       | Strassen-Winograd ⊗2 |
-| `(4, 4, 4: 49)` | `ZT` |  165  |  150  |     15     |      10.00000      | Strassen ⊗2          |
+|    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips | title                |
+|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|:---------------------|
+| `(2, 2, 2: 7)`  | `ZT` |   9   |   8   |     1      |      8.00000       |       8       | Strassen-Winograd    |
+| `(2, 2, 2: 7)`  | `ZT` |  11   |  10   |     1      |      10.00000      |      10       | Strassen             |
+| `(2, 3, 3: 15)` | `ZT` |  25   |  22   |     3      |      7.33333       |      12       | Hopcroft-Kerr        |
+| `(2, 3, 4: 20)` | `ZT` |  47   |  43   |     4      |      10.75000      |      14       | Hopcroft-Kerr        |
+| `(2, 3, 5: 25)` | `ZT` |  99   |  94   |     5      |      18.80000      |      36       | Hopcroft-Kerr        |
+| `(2, 4, 4: 26)` | `ZT` |  55   |  49   |     6      |      8.16667       |      13       | Hopcroft-Kerr        |
+| `(3, 3, 3: 23)` | `ZT` |  36   |  32   |     4      |      8.00000       |       8       | Laderman             |
+| `(3, 3, 3: 23)` | `ZT` |  56   |  52   |     4      |      13.00000      |      21       | Smirnov              |
+| `(3, 3, 4: 29)` | `ZT` |  52   |  45   |     7      |      6.42857       |       9       | Smirnov              |
+| `(3, 3, 5: 36)` | `ZT` |  88   |  79   |     9      |      8.77778       |      13       | Smirnov              |
+| `(3, 4, 4: 38)` | `ZT` |  89   |  79   |     10     |      7.90000       |      13       | Smirnov              |
+| `(4, 4, 4: 49)` | `ZT` |  135  |  120  |     15     |      8.00000       |       8       | Strassen-Winograd ⊗2 |
+| `(4, 4, 4: 49)` | `ZT` |  165  |  150  |     15     |      10.00000      |      10       | Strassen ⊗2          |
 
 All tables above are generated by [`update_status.py`](update_status.py), which replays and validates every path under `data/paths`, rebuilds
 [`data/status.json`](data/status.json), and prints these tables from it — run it to reproduce them, or after adding new data (see below).
