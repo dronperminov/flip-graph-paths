@@ -5,7 +5,6 @@
   "mod": 2,
   "path": [
     {"op": "flip", "i": 1, "j": 0, "k": 2, "index1": 11, "index2": 27},
-    {"op": "flip", "i": 0, "j": 1, "k": 2, "index1": 27, "index2": 31},
     {"op": "flip", "i": 0, "j": 1, "k": 2, "index1": 27, "index2": 19},
     {"op": "flip", "i": 0, "j": 1, "k": 2, "index1": 18, "index2": 26},
     {"op": "flip", "i": 0, "j": 1, "k": 2, "index1": 2, "index2": 6},
