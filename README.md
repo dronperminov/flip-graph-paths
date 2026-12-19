@@ -19,14 +19,14 @@ Two kinds of paths are collected:
 - `nearest` — the shortest path found so far to a scheme of some known rank for a given tensor size: a rank that isn't always the best possible over a
   general field, but is the best known for the ring that particular scheme lives in. "nearest" describes the path (the best found during this search), not
   a claim about the rank itself. Most of these are schemes over `Z` (coefficients required to work for any ring), but a few are only valid over `Z/mod` for
-  some modulus (currently `mod = 2`, with `mod = 3` planned).
+  some modulus (currently `mod = 2` and `mod = 3`).
 - Paths to specific schemes (Strassen, Laderman, Smirnov, Hopcroft-Kerr, ...), for comparison against the "nearest" paths above.
 
 ## Results
 
-`steps` is the total number of flip-graph operations in the path, split into `flips` and `reductions` (a reduction is the step that actually lowers the rank).
-`flips / reductions` is included as a rough measure of "how much flipping it takes to earn one reduction" — the lower, the more directed the path.
-`longest flips` is the maximum length of a flips sequence before a reduction occurs.
+* `steps` is the total number of flip-graph operations in the path, split into `flips` and `reductions` (a reduction is the step that actually lowers the rank).
+* `flips / reductions` is included as a rough measure of "how much flipping it takes to earn one reduction" — the lower, the more directed the path.
+* `longest flips` is the maximum length of a flips sequence before a reduction occurs.
 
 ### Nearest schemes found
 
@@ -56,6 +56,7 @@ Two kinds of paths are collected:
 
 |    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips | title                |
 |:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|:---------------------|
+| `(2, 4, 5: 32)` | `Z3` |  125  |  117  |     8      |      14.62500      |      26       | nearest              |
 | `(2, 4, 6: 39)` | `Z2` |  91   |  82   |     9      |      9.11111       |      12       | nearest              |
 | `(2, 5, 5: 40)` | `Z2` |  86   |  76   |     10     |      7.60000       |      11       | nearest              |
 | `(3, 3, 3: 23)` | `Z2` |  41   |  37   |     4      |      9.25000       |      16       | Smirnov              |
