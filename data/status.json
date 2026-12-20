@@ -148,10 +148,10 @@
     "dimension": [2, 4, 5],
     "rank": 32,
     "mod": 3,
-    "steps": 125,
-    "flips": 117,
+    "steps": 96,
+    "flips": 88,
     "reductions": 8,
-    "longest_flips": 26
+    "longest_flips": 21
   },
   {
     "path": "data/paths/2x4x5/2x4x5_m33_ZT_nearest.json",
@@ -192,10 +192,10 @@
     "dimension": [2, 5, 5],
     "rank": 40,
     "mod": 2,
-    "steps": 86,
-    "flips": 76,
+    "steps": 85,
+    "flips": 75,
     "reductions": 10,
-    "longest_flips": 11
+    "longest_flips": 12
   },
   {
     "path": "data/paths/2x5x5/2x5x5_m40_ZT_nearest.json",
@@ -273,6 +273,17 @@
     "flips": 45,
     "reductions": 7,
     "longest_flips": 9
+  },
+  {
+    "path": "data/paths/3x3x5/3x3x5_m36_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 5],
+    "rank": 36,
+    "mod": 2,
+    "steps": 69,
+    "flips": 60,
+    "reductions": 9,
+    "longest_flips": 11
   },
   {
     "path": "data/paths/3x3x5/3x3x5_m36_ZT_nearest.json",
@@ -379,10 +390,10 @@
     "dimension": [4, 4, 4],
     "rank": 47,
     "mod": 2,
-    "steps": 148,
-    "flips": 131,
+    "steps": 143,
+    "flips": 126,
     "reductions": 17,
-    "longest_flips": 12
+    "longest_flips": 26
   },
   {
     "path": "data/paths/4x4x4/4x4x4_m49_ZT_nearest.json",
@@ -423,10 +434,10 @@
     "dimension": [4, 4, 5],
     "rank": 61,
     "mod": 2,
-    "steps": 192,
-    "flips": 173,
+    "steps": 175,
+    "flips": 156,
     "reductions": 19,
-    "longest_flips": 30
+    "longest_flips": 36
   },
   {
     "path": "data/paths/4x5x5/4x5x5_m76_Z2_nearest.json",
@@ -445,9 +456,9 @@
     "dimension": [5, 5, 5],
     "rank": 93,
     "mod": 2,
-    "steps": 298,
-    "flips": 266,
+    "steps": 284,
+    "flips": 252,
     "reductions": 32,
-    "longest_flips": 23
+    "longest_flips": 16
   }
 ]
