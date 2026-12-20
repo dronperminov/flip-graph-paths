@@ -2,6 +2,8 @@ import json
 from fractions import Fraction
 from typing import List
 
+from json_depth_stringifier import JsonDepthStringifier
+
 
 class Scheme:
     def __init__(self, n1: int, n2: int, n3: int, rank: int, u: List[list], v: List[list], w: List[list], mod: int) -> None:
@@ -43,6 +45,21 @@ class Scheme:
         v = [[value for value in row] for row in data["v"]]
         w = [[value for value in row] for row in data["w"]]
         return Scheme(n1=n1, n2=n2, n3=n3, rank=m, u=u, v=v, w=w, mod=mod)
+
+    def save_json(self, path: str) -> None:
+        data = {
+            "dimension": self.dimension,
+            "rank": self.rank,
+            "nnz": self.get_nnz(),
+            "mod": self.mod,
+            "u": self.uvw[0],
+            "v": self.uvw[1],
+            "w": self.uvw[2]
+        }
+
+        stringifier = JsonDepthStringifier()
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(stringifier.stringify(data, depth=0, max_depth=2, indent=4))
 
     def flip(self, i: int, j: int, k: int, index1: int, index2: int, scale: int = 1) -> None:
         assert self.uvw[i][index1] == [self.__mod_value(value * scale, mod=self.mod) for value in self.uvw[i][index2]]
@@ -119,6 +136,9 @@ class Scheme:
             return "ZT"
 
         return "Z"
+
+    def get_nnz(self) -> int:
+        return sum(value != 0 for matrix in self.uvw for row in matrix for value in row)
 
     def to_mod(self, mod: int) -> "Scheme":
         if self.mod != 0 and self.mod != mod:
