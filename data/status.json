@@ -181,10 +181,10 @@
     "dimension": [2, 4, 6],
     "rank": 39,
     "mod": 0,
-    "steps": 105,
-    "flips": 96,
+    "steps": 102,
+    "flips": 93,
     "reductions": 9,
-    "longest_flips": 20
+    "longest_flips": 17
   },
   {
     "path": "data/paths/2x5x5/2x5x5_m40_Z2_nearest.json",
@@ -253,6 +253,17 @@
     "longest_flips": 21
   },
   {
+    "path": "data/paths/3x3x4/3x3x4_m29_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 4],
+    "rank": 29,
+    "mod": 2,
+    "steps": 50,
+    "flips": 43,
+    "reductions": 7,
+    "longest_flips": 7
+  },
+  {
     "path": "data/paths/3x3x4/3x3x4_m29_ZT_nearest.json",
     "title": "nearest",
     "dimension": [3, 3, 4],
@@ -280,10 +291,10 @@
     "dimension": [3, 3, 5],
     "rank": 36,
     "mod": 2,
-    "steps": 69,
-    "flips": 60,
+    "steps": 68,
+    "flips": 59,
     "reductions": 9,
-    "longest_flips": 11
+    "longest_flips": 9
   },
   {
     "path": "data/paths/3x3x5/3x3x5_m36_ZT_nearest.json",
@@ -316,7 +327,7 @@
     "steps": 76,
     "flips": 66,
     "reductions": 10,
-    "longest_flips": 10
+    "longest_flips": 8
   },
   {
     "path": "data/paths/3x4x4/3x4x4_m38_ZT_nearest.json",
@@ -349,7 +360,7 @@
     "steps": 99,
     "flips": 86,
     "reductions": 13,
-    "longest_flips": 18
+    "longest_flips": 10
   },
   {
     "path": "data/paths/3x4x5/3x4x5_m47_ZT_nearest.json",
@@ -371,7 +382,7 @@
     "steps": 130,
     "flips": 113,
     "reductions": 17,
-    "longest_flips": 17
+    "longest_flips": 12
   },
   {
     "path": "data/paths/3x5x5/3x5x5_m58_ZT_nearest.json",
@@ -394,6 +405,17 @@
     "flips": 126,
     "reductions": 17,
     "longest_flips": 26
+  },
+  {
+    "path": "data/paths/4x4x4/4x4x4_m47_Z2_AlphaTensor.json",
+    "title": "Alpha Tensor",
+    "dimension": [4, 4, 4],
+    "rank": 47,
+    "mod": 2,
+    "steps": 148,
+    "flips": 131,
+    "reductions": 17,
+    "longest_flips": 17
   },
   {
     "path": "data/paths/4x4x4/4x4x4_m49_ZT_nearest.json",

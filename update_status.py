@@ -61,7 +61,7 @@ def analyze_paths() -> List[dict]:
             "longest_flips": get_longest_flips(data["path"])
         })
 
-    return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"], row["mod"]))
+    return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"], row["longest_flips"], row["mod"]))
 
 
 def validate_path(s: Scheme, data: dict) -> None:
