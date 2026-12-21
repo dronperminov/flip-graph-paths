@@ -44,6 +44,17 @@
     "longest_flips": 7
   },
   {
+    "path": "data/paths/2x3x3/2x3x3_m15_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 3],
+    "rank": 15,
+    "mod": 2,
+    "steps": 22,
+    "flips": 19,
+    "reductions": 3,
+    "longest_flips": 7
+  },
+  {
     "path": "data/paths/2x3x3/2x3x3_m15_ZT_nearest.json",
     "title": "nearest",
     "dimension": [2, 3, 3],
@@ -66,6 +77,17 @@
     "longest_flips": 12
   },
   {
+    "path": "data/paths/2x3x4/2x3x4_m20_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 4],
+    "rank": 20,
+    "mod": 2,
+    "steps": 29,
+    "flips": 25,
+    "reductions": 4,
+    "longest_flips": 8
+  },
+  {
     "path": "data/paths/2x3x4/2x3x4_m20_ZT_nearest.json",
     "title": "nearest",
     "dimension": [2, 3, 4],
@@ -86,6 +108,17 @@
     "flips": 43,
     "reductions": 4,
     "longest_flips": 14
+  },
+  {
+    "path": "data/paths/2x3x5/2x3x5_m25_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 3, 5],
+    "rank": 25,
+    "mod": 2,
+    "steps": 38,
+    "flips": 33,
+    "reductions": 5,
+    "longest_flips": 8
   },
   {
     "path": "data/paths/2x3x5/2x3x5_m25_ZT_nearest.json",
@@ -119,6 +152,17 @@
     "flips": 38,
     "reductions": 6,
     "longest_flips": 12
+  },
+  {
+    "path": "data/paths/2x4x4/2x4x4_m26_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [2, 4, 4],
+    "rank": 26,
+    "mod": 2,
+    "steps": 46,
+    "flips": 40,
+    "reductions": 6,
+    "longest_flips": 9
   },
   {
     "path": "data/paths/2x4x4/2x4x4_m26_ZT_nearest.json",
@@ -317,6 +361,28 @@
     "flips": 79,
     "reductions": 9,
     "longest_flips": 13
+  },
+  {
+    "path": "data/paths/3x3x6/3x3x6_m42_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 6],
+    "rank": 42,
+    "mod": 2,
+    "steps": 92,
+    "flips": 80,
+    "reductions": 12,
+    "longest_flips": 15
+  },
+  {
+    "path": "data/paths/3x3x6/3x3x6_m42_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 3, 6],
+    "rank": 42,
+    "mod": 0,
+    "steps": 93,
+    "flips": 81,
+    "reductions": 12,
+    "longest_flips": 15
   },
   {
     "path": "data/paths/3x4x4/3x4x4_m38_Z2_nearest.json",
