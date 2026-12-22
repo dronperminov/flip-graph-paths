@@ -64,7 +64,23 @@ def analyze_paths() -> List[dict]:
     return sorted(status, key=lambda row: (row["dimension"], row["rank"], row["steps"], row["longest_flips"], row["mod"]))
 
 
-def validate_path(s: Scheme, data: dict) -> None:
+def validate_path(data: dict) -> None:
+    mod = data.get("mod", 0)
+
+    if mod == 0:
+        return
+
+    for step in data["path"]:
+        if step["op"] == "flip":
+            assert 1 <= step.get("scale", 1) < mod
+        elif step["op"] == "reduce":
+            assert 1 <= step.get("scale1", 1) < mod
+            assert 1 <= step.get("scale2", 1) < mod
+        else:
+            assert False, f'invalid operation "{step["op"]}"'
+
+
+def validate_result(s: Scheme, data: dict) -> None:
     if "scheme" in data:
         target = Scheme.from_json(f'data/{data["scheme"]}')
         if data.get("mod", 0) != 0:
@@ -85,7 +101,8 @@ def show_flip_path_row(data: dict) -> None:
     s = Scheme.naive(n1, n2, n3, mod=mod)
     s.walk(data["path"])
 
-    validate_path(s, data=data)
+    validate_path(data=data)
+    validate_result(s, data=data)
 
     size = f"`({n1}, {n2}, {n3}: {s.rank})`"
     ring = f"`{s.get_ring()}`"
@@ -120,12 +137,12 @@ def main():
 
     nearest, nearest_mod, other_paths = [], [], []
     for data in status:
-        if data["mod"] != 0:
-            nearest_mod.append(data["path"])
-        elif data["title"] == "nearest":
-            nearest.append(data["path"])
-        else:
+        if data["title"] != "nearest":
             other_paths.append(data["path"])
+        elif data["mod"]:
+            nearest_mod.append(data["path"])
+        else:
+            nearest.append(data["path"])
 
     show_flip_paths_table(paths=nearest, label="### Nearest schemes found\n")
     show_flip_paths_table(paths=nearest_mod, label="### Schemes valid only over `Z/mod`\n")
