@@ -1,3 +1,4 @@
+import hashlib
 import json
 from fractions import Fraction
 from typing import List
@@ -96,8 +97,15 @@ class Scheme:
         self.uvw[i][index2] = u
         self.__add_triplet(i, j, k, u1, v2, w)
 
-    def walk(self, path: List[dict]) -> None:
+    def walk(self, path: List[dict], check_loop: bool = False) -> None:
+        states = set()
+
         for operator in path:
+            if check_loop:
+                state = self.get_hash()
+                assert state not in states
+                states.add(state)
+
             i, j, k = operator["i"], operator["j"], operator["k"]
             index1, index2 = operator["index1"], operator["index2"]
 
@@ -139,6 +147,10 @@ class Scheme:
 
     def get_nnz(self) -> int:
         return sum(value != 0 for matrix in self.uvw for row in matrix for value in row)
+
+    def get_hash(self) -> str:
+        uvw = ["".join(map(str, self.uvw[0][index] + self.uvw[1][index] + self.uvw[2][index])) for index in range(self.rank)]
+        return hashlib.sha1("".join(sorted(uvw)).encode()).hexdigest()
 
     def to_mod(self, mod: int) -> "Scheme":
         if self.mod != 0 and self.mod != mod:

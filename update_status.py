@@ -99,7 +99,7 @@ def show_flip_path_row(data: dict, with_title: bool) -> None:
     n1, n2, n3 = data["dimension"]
     mod = data.get("mod", 0)
     s = Scheme.naive(n1, n2, n3, mod=mod)
-    s.walk(data["path"])
+    s.walk(data["path"], check_loop=True)
 
     validate_path(data=data)
     validate_result(s, data=data)
