@@ -30,8 +30,6 @@ Two kinds of paths are collected:
 
 ### Nearest schemes found
 
-(the ranks shown are the best known for each scheme's own ring, not necessarily optimal over a general field)
-
 |    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips |
 |:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|
 | `(2, 2, 2: 7)`  | `ZT` |   8   |   7   |     1      |      7.00000       |       7       |
@@ -55,6 +53,7 @@ Two kinds of paths are collected:
 | `(3, 5, 5: 58)` | `ZT` |  131  |  114  |     17     |      6.70588       |      14       |
 | `(4, 4, 4: 49)` | `ZT` |  120  |  105  |     15     |      7.00000       |       7       |
 | `(4, 4, 5: 61)` | `ZT` |  204  |  185  |     19     |      9.73684       |      46       |
+| `(4, 5, 5: 76)` | `ZT` |  175  |  151  |     24     |      6.29167       |      13       |
 
 ### Nearest schemes valid only over `Z/mod`
 
@@ -64,7 +63,7 @@ Two kinds of paths are collected:
 | `(2, 3, 4: 20)` | `Z2` |  29   |  25   |     4      |      6.25000       |       8       |
 | `(2, 3, 5: 25)` | `Z2` |  38   |  33   |     5      |      6.60000       |       8       |
 | `(2, 4, 4: 26)` | `Z2` |  45   |  39   |     6      |      6.50000       |       8       |
-| `(2, 4, 5: 32)` | `Z3` |  81   |  73   |     8      |      9.12500       |      26       |
+| `(2, 4, 5: 32)` | `Z3` |  79   |  71   |     8      |      8.87500       |      20       |
 | `(2, 4, 6: 39)` | `Z2` |  91   |  82   |     9      |      9.11111       |      12       |
 | `(2, 5, 5: 40)` | `Z2` |  85   |  75   |     10     |      7.50000       |      12       |
 | `(3, 3, 3: 23)` | `Z2` |  30   |  26   |     4      |      6.50000       |       7       |
