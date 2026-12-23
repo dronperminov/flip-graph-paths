@@ -95,7 +95,7 @@ def validate_result(s: Scheme, data: dict) -> None:
     assert s.validate()
 
 
-def show_flip_path_row(data: dict) -> None:
+def show_flip_path_row(data: dict, with_title: bool) -> None:
     n1, n2, n3 = data["dimension"]
     mod = data.get("mod", 0)
     s = Scheme.naive(n1, n2, n3, mod=mod)
@@ -111,21 +111,31 @@ def show_flip_path_row(data: dict) -> None:
     reductions = sum(1 for operator in data["path"] if operator["op"] == "reduce")
     fr = flips / reductions
     longest_flips = get_longest_flips(data["path"])
-    title = data["title"]
 
-    print(f"| {size:^15} | {ring} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {longest_flips:^13} | {title:20} |")
+    line = f"| {size:^15} | {ring} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {longest_flips:^13} |"
+    if with_title:
+        line += f" {data["title"]:20} |"
+
+    print(line)
 
 
-def show_flip_paths_table(paths: List[str], label: str) -> None:
+def show_flip_paths_table(paths: List[str], label: str, with_title: bool) -> None:
+    header = "|    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips |"
+    divider = "|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|"
+
+    if with_title:
+        header += " title                |"
+        divider += ":---------------------|"
+
     print(f"\n{label}")
-    print("|    dimension    | ring | steps | flips | reductions | flips / reductions | longest flips | title                |")
-    print("|:---------------:|:----:|:-----:|:-----:|:----------:|:------------------:|:-------------:|:---------------------|")
+    print(header)
+    print(divider)
 
     for path in paths:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        show_flip_path_row(data)
+        show_flip_path_row(data, with_title=with_title)
 
 
 def main():
@@ -144,10 +154,10 @@ def main():
         else:
             nearest.append(data["path"])
 
-    show_flip_paths_table(paths=nearest, label="### Nearest schemes found\n")
-    show_flip_paths_table(paths=nearest_mod, label="### Schemes valid only over `Z/mod`\n")
-    show_flip_paths_table(paths=other_paths, label="### Paths to other classical schemes\n")
-    show_flip_paths_table(paths=[row["path"] for row in status], label="### All schemes\n")
+    show_flip_paths_table(paths=nearest, label="### Nearest schemes found\n", with_title=False)
+    show_flip_paths_table(paths=nearest_mod, label="### Nearest schemes valid only over `Z/mod`\n", with_title=False)
+    show_flip_paths_table(paths=other_paths, label="### Paths to other classical schemes\n", with_title=True)
+    show_flip_paths_table(paths=[row["path"] for row in status], label="### All schemes\n", with_title=True)
 
 
 if __name__ == '__main__':

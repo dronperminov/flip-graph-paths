@@ -451,6 +451,28 @@
     "longest_flips": 10
   },
   {
+    "path": "data/paths/3x4x6/3x4x6_m54_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 4, 6],
+    "rank": 54,
+    "mod": 2,
+    "steps": 141,
+    "flips": 123,
+    "reductions": 18,
+    "longest_flips": 15
+  },
+  {
+    "path": "data/paths/3x4x6/3x4x6_m54_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 4, 6],
+    "rank": 54,
+    "mod": 0,
+    "steps": 145,
+    "flips": 127,
+    "reductions": 18,
+    "longest_flips": 22
+  },
+  {
     "path": "data/paths/3x4x7/3x4x7_m63_Z3_nearest.json",
     "title": "nearest",
     "dimension": [3, 4, 7],
