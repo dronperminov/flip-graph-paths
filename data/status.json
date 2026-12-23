@@ -462,6 +462,17 @@
     "longest_flips": 66
   },
   {
+    "path": "data/paths/3x4x7/3x4x7_m64_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 4, 7],
+    "rank": 64,
+    "mod": 2,
+    "steps": 167,
+    "flips": 147,
+    "reductions": 20,
+    "longest_flips": 30
+  },
+  {
     "path": "data/paths/3x4x7/3x4x7_m64_ZT_nearest.json",
     "title": "nearest",
     "dimension": [3, 4, 7],
