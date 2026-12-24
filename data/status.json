@@ -636,5 +636,16 @@
     "flips": 246,
     "reductions": 32,
     "longest_flips": 21
+  },
+  {
+    "path": "data/paths/5x5x5/5x5x5_m93_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [5, 5, 5],
+    "rank": 93,
+    "mod": 0,
+    "steps": 291,
+    "flips": 259,
+    "reductions": 32,
+    "longest_flips": 28
   }
 ]
