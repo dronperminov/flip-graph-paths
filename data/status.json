@@ -137,10 +137,10 @@
     "dimension": [2, 3, 5],
     "rank": 25,
     "mod": 0,
-    "steps": 99,
-    "flips": 94,
+    "steps": 91,
+    "flips": 86,
     "reductions": 5,
-    "longest_flips": 36
+    "longest_flips": 29
   },
   {
     "path": "data/paths/2x3x6/2x3x6_m30_ZT_nearest.json",
@@ -225,10 +225,10 @@
     "dimension": [2, 4, 6],
     "rank": 39,
     "mod": 0,
-    "steps": 92,
-    "flips": 83,
+    "steps": 87,
+    "flips": 78,
     "reductions": 9,
-    "longest_flips": 36
+    "longest_flips": 19
   },
   {
     "path": "data/paths/2x5x5/2x5x5_m40_Z2_nearest.json",
@@ -544,8 +544,8 @@
     "dimension": [4, 4, 4],
     "rank": 47,
     "mod": 2,
-    "steps": 148,
-    "flips": 131,
+    "steps": 147,
+    "flips": 130,
     "reductions": 17,
     "longest_flips": 17
   },
