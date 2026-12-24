@@ -206,7 +206,7 @@
     "steps": 56,
     "flips": 49,
     "reductions": 7,
-    "longest_flips": 9
+    "longest_flips": 8
   },
   {
     "path": "data/paths/2x4x6/2x4x6_m39_Z2_nearest.json",
