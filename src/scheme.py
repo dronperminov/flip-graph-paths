@@ -3,7 +3,7 @@ import json
 from fractions import Fraction
 from typing import List
 
-from json_depth_stringifier import JsonDepthStringifier
+from src.json_depth_stringifier import JsonDepthStringifier
 
 
 class Scheme:
@@ -116,6 +116,12 @@ class Scheme:
             else:
                 raise ValueError(f'Invalid flip graph operator "{operator["op"]}"')
 
+    def sandwich(self, u: List[List[int]], u1: List[List[int]], v: List[List[int]], v1: List[List[int]], w: List[List[int]], w1: List[List[int]]) -> None:
+        for index in range(self.rank):
+            self.__sandwich(index, 0, u, v1)
+            self.__sandwich(index, 1, v, w1)
+            self.__sandwich(index, 2, w, u1)
+
     def sort_multiplications(self) -> None:
         indices = sorted(range(self.rank), key=lambda index: self.uvw[0][index] + self.uvw[1][index] + self.uvw[2][index])
 
@@ -196,6 +202,16 @@ class Scheme:
             value %= mod
 
         return value
+
+    def __sandwich(self, index: int, p: int, left: List[List[int]], right: List[List[int]]) -> None:
+        rows = self.dimension[p]
+        columns = self.dimension[(p + 1) % 3]
+
+        matrix = [[sum(left[i][k] * self.uvw[p][index][k * columns + j] for k in range(rows)) for j in range(columns)] for i in range(rows)]
+
+        for i in range(rows):
+            for j in range(columns):
+                self.uvw[p][index][i * columns + j] = self.__mod_value(sum(matrix[i][k] * right[k][j] for k in range(columns)), mod=self.mod)
 
     def __eq__(self, scheme: "Scheme") -> bool:
         if self.dimension != scheme.dimension or self.rank != scheme.rank:
