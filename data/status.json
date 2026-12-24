@@ -192,10 +192,10 @@
     "dimension": [2, 4, 5],
     "rank": 32,
     "mod": 3,
-    "steps": 79,
-    "flips": 71,
+    "steps": 77,
+    "flips": 69,
     "reductions": 8,
-    "longest_flips": 20
+    "longest_flips": 18
   },
   {
     "path": "data/paths/2x4x5/2x4x5_m33_ZT_nearest.json",
@@ -214,8 +214,8 @@
     "dimension": [2, 4, 6],
     "rank": 39,
     "mod": 2,
-    "steps": 91,
-    "flips": 82,
+    "steps": 80,
+    "flips": 71,
     "reductions": 9,
     "longest_flips": 12
   },
@@ -456,8 +456,8 @@
     "dimension": [3, 4, 6],
     "rank": 54,
     "mod": 2,
-    "steps": 141,
-    "flips": 123,
+    "steps": 140,
+    "flips": 122,
     "reductions": 18,
     "longest_flips": 15
   },
@@ -478,10 +478,10 @@
     "dimension": [3, 4, 7],
     "rank": 63,
     "mod": 3,
-    "steps": 232,
-    "flips": 211,
+    "steps": 221,
+    "flips": 200,
     "reductions": 21,
-    "longest_flips": 66
+    "longest_flips": 45
   },
   {
     "path": "data/paths/3x4x7/3x4x7_m64_Z2_nearest.json",
@@ -489,10 +489,10 @@
     "dimension": [3, 4, 7],
     "rank": 64,
     "mod": 2,
-    "steps": 167,
-    "flips": 147,
+    "steps": 166,
+    "flips": 146,
     "reductions": 20,
-    "longest_flips": 30
+    "longest_flips": 17
   },
   {
     "path": "data/paths/3x4x7/3x4x7_m64_ZT_nearest.json",
@@ -503,7 +503,7 @@
     "steps": 172,
     "flips": 152,
     "reductions": 20,
-    "longest_flips": 18
+    "longest_flips": 17
   },
   {
     "path": "data/paths/3x5x5/3x5x5_m58_Z2_nearest.json",
@@ -536,7 +536,7 @@
     "steps": 143,
     "flips": 126,
     "reductions": 17,
-    "longest_flips": 26
+    "longest_flips": 14
   },
   {
     "path": "data/paths/4x4x4/4x4x4_m47_Z2_AlphaTensor.json",
@@ -591,7 +591,7 @@
     "steps": 175,
     "flips": 156,
     "reductions": 19,
-    "longest_flips": 36
+    "longest_flips": 24
   },
   {
     "path": "data/paths/4x4x5/4x4x5_m61_ZT_nearest.json",
@@ -613,7 +613,7 @@
     "steps": 173,
     "flips": 149,
     "reductions": 24,
-    "longest_flips": 10
+    "longest_flips": 9
   },
   {
     "path": "data/paths/4x5x5/4x5x5_m76_ZT_nearest.json",
@@ -632,8 +632,8 @@
     "dimension": [5, 5, 5],
     "rank": 93,
     "mod": 2,
-    "steps": 284,
-    "flips": 252,
+    "steps": 283,
+    "flips": 251,
     "reductions": 32,
     "longest_flips": 16
   }

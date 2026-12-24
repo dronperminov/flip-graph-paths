@@ -114,7 +114,7 @@ def show_flip_path_row(data: dict, with_title: bool) -> None:
 
     line = f"| {size:^15} | {ring} | {steps:^5} | {flips:^5} | {reductions:^10} | {fr:^18.5f} | {longest_flips:^13} |"
     if with_title:
-        line += f" {data["title"]:20} |"
+        line += f' {data["title"]:20} |'
 
     print(line)
 
