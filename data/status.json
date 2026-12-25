@@ -621,8 +621,8 @@
     "dimension": [4, 4, 5],
     "rank": 61,
     "mod": 0,
-    "steps": 203,
-    "flips": 184,
+    "steps": 198,
+    "flips": 179,
     "reductions": 19,
     "longest_flips": 37
   },
@@ -643,10 +643,10 @@
     "dimension": [4, 5, 5],
     "rank": 76,
     "mod": 0,
-    "steps": 175,
-    "flips": 151,
+    "steps": 174,
+    "flips": 150,
     "reductions": 24,
-    "longest_flips": 10
+    "longest_flips": 11
   },
   {
     "path": "data/paths/5x5x5/5x5x5_m93_Z2_nearest.json",
