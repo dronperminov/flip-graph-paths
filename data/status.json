@@ -203,8 +203,8 @@
     "dimension": [2, 4, 5],
     "rank": 33,
     "mod": 0,
-    "steps": 56,
-    "flips": 49,
+    "steps": 55,
+    "flips": 48,
     "reductions": 7,
     "longest_flips": 8
   },
@@ -214,8 +214,8 @@
     "dimension": [2, 4, 5],
     "rank": 33,
     "mod": 2,
-    "steps": 56,
-    "flips": 49,
+    "steps": 55,
+    "flips": 48,
     "reductions": 7,
     "longest_flips": 8
   },
@@ -621,10 +621,10 @@
     "dimension": [4, 4, 5],
     "rank": 61,
     "mod": 0,
-    "steps": 198,
-    "flips": 179,
+    "steps": 190,
+    "flips": 171,
     "reductions": 19,
-    "longest_flips": 37
+    "longest_flips": 23
   },
   {
     "path": "data/paths/4x5x5/4x5x5_m76_Z2_nearest.json",
