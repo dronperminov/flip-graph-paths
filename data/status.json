@@ -236,10 +236,10 @@
     "dimension": [2, 4, 6],
     "rank": 39,
     "mod": 0,
-    "steps": 87,
-    "flips": 78,
+    "steps": 82,
+    "flips": 73,
     "reductions": 9,
-    "longest_flips": 19
+    "longest_flips": 11
   },
   {
     "path": "data/paths/2x5x5/2x5x5_m40_Z2_nearest.json",
