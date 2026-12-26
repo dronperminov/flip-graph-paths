@@ -665,10 +665,10 @@
     "dimension": [5, 5, 5],
     "rank": 93,
     "mod": 2,
-    "steps": 269,
-    "flips": 237,
+    "steps": 266,
+    "flips": 234,
     "reductions": 32,
-    "longest_flips": 19
+    "longest_flips": 17
   },
   {
     "path": "data/paths/5x5x5/5x5x5_m93_ZT_nearest.json",
