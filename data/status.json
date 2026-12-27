@@ -665,8 +665,8 @@
     "dimension": [5, 5, 5],
     "rank": 93,
     "mod": 2,
-    "steps": 265,
-    "flips": 233,
+    "steps": 264,
+    "flips": 232,
     "reductions": 32,
     "longest_flips": 17
   },
