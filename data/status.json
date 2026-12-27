@@ -511,8 +511,8 @@
     "dimension": [3, 4, 7],
     "rank": 64,
     "mod": 2,
-    "steps": 166,
-    "flips": 146,
+    "steps": 165,
+    "flips": 145,
     "reductions": 20,
     "longest_flips": 17
   },
@@ -665,8 +665,8 @@
     "dimension": [5, 5, 5],
     "rank": 93,
     "mod": 2,
-    "steps": 266,
-    "flips": 234,
+    "steps": 265,
+    "flips": 233,
     "reductions": 32,
     "longest_flips": 17
   },
@@ -676,9 +676,9 @@
     "dimension": [5, 5, 5],
     "rank": 93,
     "mod": 0,
-    "steps": 291,
-    "flips": 259,
+    "steps": 280,
+    "flips": 248,
     "reductions": 32,
-    "longest_flips": 28
+    "longest_flips": 16
   }
 ]
