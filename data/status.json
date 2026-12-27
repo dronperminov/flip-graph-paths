@@ -550,6 +550,28 @@
     "longest_flips": 14
   },
   {
+    "path": "data/paths/3x5x6/3x5x6_m68_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 5, 6],
+    "rank": 68,
+    "mod": 0,
+    "steps": 173,
+    "flips": 151,
+    "reductions": 22,
+    "longest_flips": 10
+  },
+  {
+    "path": "data/paths/3x5x6/3x5x6_m68_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 5, 6],
+    "rank": 68,
+    "mod": 2,
+    "steps": 173,
+    "flips": 151,
+    "reductions": 22,
+    "longest_flips": 10
+  },
+  {
     "path": "data/paths/4x4x4/4x4x4_m47_Z2_nearest.json",
     "title": "nearest",
     "dimension": [4, 4, 4],
@@ -638,6 +660,28 @@
     "longest_flips": 28
   },
   {
+    "path": "data/paths/4x4x6/4x4x6_m73_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [4, 4, 6],
+    "rank": 73,
+    "mod": 0,
+    "steps": 198,
+    "flips": 175,
+    "reductions": 23,
+    "longest_flips": 18
+  },
+  {
+    "path": "data/paths/4x4x6/4x4x6_m73_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [4, 4, 6],
+    "rank": 73,
+    "mod": 2,
+    "steps": 198,
+    "flips": 175,
+    "reductions": 23,
+    "longest_flips": 18
+  },
+  {
     "path": "data/paths/4x5x5/4x5x5_m76_Z2_nearest.json",
     "title": "nearest",
     "dimension": [4, 5, 5],
@@ -658,6 +702,17 @@
     "flips": 150,
     "reductions": 24,
     "longest_flips": 11
+  },
+  {
+    "path": "data/paths/4x5x6/4x5x6_m90_Z2_nearest.json",
+    "title": "nearest",
+    "dimension": [4, 5, 6],
+    "rank": 90,
+    "mod": 2,
+    "steps": 284,
+    "flips": 254,
+    "reductions": 30,
+    "longest_flips": 31
   },
   {
     "path": "data/paths/5x5x5/5x5x5_m93_Z2_nearest.json",
