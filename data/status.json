@@ -118,7 +118,7 @@
     "steps": 38,
     "flips": 33,
     "reductions": 5,
-    "longest_flips": 8
+    "longest_flips": 7
   },
   {
     "path": "data/paths/2x3x5/2x3x5_m25_Z2_nearest.json",
@@ -129,7 +129,7 @@
     "steps": 38,
     "flips": 33,
     "reductions": 5,
-    "longest_flips": 8
+    "longest_flips": 7
   },
   {
     "path": "data/paths/2x3x5/2x3x5_m25_ZT_Hopcroft-Kerr.json",
@@ -665,8 +665,8 @@
     "dimension": [4, 4, 6],
     "rank": 73,
     "mod": 0,
-    "steps": 198,
-    "flips": 175,
+    "steps": 196,
+    "flips": 173,
     "reductions": 23,
     "longest_flips": 18
   },
@@ -676,8 +676,8 @@
     "dimension": [4, 4, 6],
     "rank": 73,
     "mod": 2,
-    "steps": 198,
-    "flips": 175,
+    "steps": 196,
+    "flips": 173,
     "reductions": 23,
     "longest_flips": 18
   },
@@ -720,8 +720,8 @@
     "dimension": [4, 5, 6],
     "rank": 90,
     "mod": 0,
-    "steps": 312,
-    "flips": 282,
+    "steps": 306,
+    "flips": 276,
     "reductions": 30,
     "longest_flips": 25
   },
@@ -746,5 +746,16 @@
     "flips": 248,
     "reductions": 32,
     "longest_flips": 16
+  },
+  {
+    "path": "data/paths/6x6x6/6x6x6_m189_ZT_Strassen27.json",
+    "title": "Strassen27",
+    "dimension": [6, 6, 6],
+    "rank": 189,
+    "mod": 0,
+    "steps": 297,
+    "flips": 270,
+    "reductions": 27,
+    "longest_flips": 10
   }
 ]
