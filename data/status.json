@@ -550,6 +550,17 @@
     "longest_flips": 11
   },
   {
+    "path": "data/paths/3x5x6/3x5x6_m68_ZT_nearest.json",
+    "title": "nearest",
+    "dimension": [3, 5, 6],
+    "rank": 68,
+    "mod": 0,
+    "steps": 167,
+    "flips": 145,
+    "reductions": 22,
+    "longest_flips": 11
+  },
+  {
     "path": "data/paths/3x5x6/3x5x6_m68_Z2_nearest.json",
     "title": "nearest",
     "dimension": [3, 5, 6],
@@ -559,17 +570,6 @@
     "flips": 145,
     "reductions": 22,
     "longest_flips": 11
-  },
-  {
-    "path": "data/paths/3x5x6/3x5x6_m68_ZT_nearest.json",
-    "title": "nearest",
-    "dimension": [3, 5, 6],
-    "rank": 68,
-    "mod": 0,
-    "steps": 171,
-    "flips": 149,
-    "reductions": 22,
-    "longest_flips": 15
   },
   {
     "path": "data/paths/4x4x4/4x4x4_m47_Z2_nearest.json",
@@ -668,7 +668,7 @@
     "steps": 196,
     "flips": 173,
     "reductions": 23,
-    "longest_flips": 18
+    "longest_flips": 17
   },
   {
     "path": "data/paths/4x4x6/4x4x6_m73_Z2_nearest.json",
@@ -720,8 +720,8 @@
     "dimension": [4, 5, 6],
     "rank": 90,
     "mod": 0,
-    "steps": 306,
-    "flips": 276,
+    "steps": 305,
+    "flips": 275,
     "reductions": 30,
     "longest_flips": 25
   },
@@ -746,16 +746,5 @@
     "flips": 248,
     "reductions": 32,
     "longest_flips": 16
-  },
-  {
-    "path": "data/paths/6x6x6/6x6x6_m189_ZT_Strassen27.json",
-    "title": "Strassen27",
-    "dimension": [6, 6, 6],
-    "rank": 189,
-    "mod": 0,
-    "steps": 297,
-    "flips": 270,
-    "reductions": 27,
-    "longest_flips": 10
   }
 ]
