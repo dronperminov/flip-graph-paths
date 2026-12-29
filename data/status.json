@@ -544,10 +544,10 @@
     "dimension": [3, 5, 5],
     "rank": 58,
     "mod": 0,
-    "steps": 131,
-    "flips": 114,
+    "steps": 130,
+    "flips": 113,
     "reductions": 17,
-    "longest_flips": 10
+    "longest_flips": 9
   },
   {
     "path": "data/paths/3x5x6/3x5x6_m68_Z2_nearest.json",
